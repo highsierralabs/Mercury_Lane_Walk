@@ -1,7 +1,7 @@
 ---
 id: T06-integration
 title: Arrival and live walkthrough
-status: ready
+status: in-progress
 depends_on: [T01, T02, T03, T04, T05]
 owns: [src/app/**, tests/app/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -50,6 +50,8 @@ Build into ignored output and retest the same bytes. Do not patch the emitted fi
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
 - [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
+- [x] 15:40 UTC · Module gate passed. Begin M1 assembly. Milestone deadline 16:10 UTC. Check-only work capped at 15 minutes and half of product time.
+- [x] 15:43 UTC · M1. Type checking and build succeeded. File URL opened offline at 1344 × 756, 412 × 850, 915 × 412 and 1180 × 820. The first mobile hint overlapped the thumb pad. Move it to the top. Check the phone again at higher pixel ratio. 60 native frame intervals sampled per layout after entry, medians 7.8–8.0 ms on the desktop GPU. This short stationary sample uses pixel ratio 1.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries

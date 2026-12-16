@@ -1,0 +1,105 @@
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+[hidden], #app:not(.touch) .mobile, #app.touch .desktop { display:none !important }
+body { overscroll-behavior:none; touch-action:none; user-select:none; font:500 15px/1.4 "Segoe UI",system-ui,sans-serif }
+#app {
+  --top:calc(env(safe-area-inset-top,0px) + clamp(14px,3.2vmin,25px));
+  --right:calc(env(safe-area-inset-right,0px) + clamp(16px,3.6vmin,28px));
+  --bottom:calc(env(safe-area-inset-bottom,0px) + 5.5vh);
+  --ice:#93fff1;
+  position:relative; isolation:isolate;
+}
+#loading { z-index:4; background:#080c16 }
+.sr { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden }
+#street,.layer,#controls { position:absolute; inset:0; width:100%; height:100% }
+#controls,#walk { pointer-events:none }
+.layer { display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center }
+button { pointer-events:auto; font:inherit; color:inherit; border:0; cursor:pointer; display:flex; align-items:center; justify-content:center; touch-action:manipulation; gap:9px }
+button:focus-visible { outline:3px solid #ffcc82; outline-offset:3px }
+button svg { flex:none }
+button:disabled { cursor:default }
+button:active { transform:scale(.97) }
+#arrival {
+  background:linear-gradient(0deg,#030617ed,#040719b5 12%,transparent 35%);
+  gap:4.2vh; justify-content:flex-end; padding-bottom:var(--bottom)
+}
+.primary {
+  background:var(--ice); color:#03191e; width:min(284px,80vw); height:60px;
+  clip-path:polygon(0 13px,13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);
+  gap:25px; font:900 16px Arial,sans-serif; letter-spacing:2.35px; text-transform:uppercase;
+  transition:background .16s
+}
+.primary svg { width:25px; height:25px }
+.primary:focus-visible { background:#ffe8ba }
+.cta { position:relative; filter:drop-shadow(0 2px 18px #20e0cd47) }
+.cta:before,.cta:after {
+  content:""; position:absolute; background:linear-gradient(90deg,transparent,#7cf6ea);
+  width:66px; height:1px; top:50%; right:calc(100% + 15px)
+}
+.cta:after { transform:scaleX(-1); left:calc(100% + 15px) }
+.guide,.guide span,.turn { display:flex; align-items:center; justify-content:center }
+.guide { gap:clamp(14px,2.6vw,32px); flex-wrap:wrap; padding:0 12px }
+.guide span,.tips { font-size:14px; gap:7px; text-shadow:1px 1px 4px #000 }
+kbd { font:600 12px Consolas,monospace; display:inline-flex; align-items:center; justify-content:center; height:24px; padding:0 6px; min-width:24px; border:1px solid #dae9ff82; border-bottom-width:2px; border-radius:5px; background:#0a1326ad }
+kbd+kbd { margin-left:-4px }
+.pill,.secondary {
+  border-radius:40px; background:#061121c9; border:1px solid #acc9e365; padding:0 18px; min-height:46px;
+  backdrop-filter:blur(10px); font-size:14px; font-weight:600; box-shadow:0 3px 18px #02071729
+}
+[data-action=sound],.round { position:absolute; top:var(--top); right:var(--right) }
+[data-action=sound] svg { color:var(--ice) }
+[data-action=sound][aria-pressed=false] svg { color:#ffb2ac }
+.round { width:46px; height:46px; padding:0 }
+.reticle { position:absolute; width:4px; height:4px; background:#fffc; border-radius:50%; box-shadow:0 0 3px 1px #030c1dbb; pointer-events:none }
+#prompt,#hint { position:absolute; bottom:var(--bottom); background:#050e21e8; border-color:#7cfff3be; min-height:50px; gap:12px }
+#prompt kbd { background:var(--ice); color:#021123; font-size:14px }
+#hint { font-weight:500; font-size:14px; display:flex; align-items:center; min-height:40px; border-color:#adc1ef57 }
+.touch #hint { top:calc(var(--top) + 4px); bottom:auto; max-width:calc(100% - 138px); font-size:13px; padding:0 12px }
+.touch #prompt { bottom:calc(env(safe-area-inset-bottom,0px) + clamp(48px,13vmin,99px)); right:var(--right); padding:0 16px }
+.dim { background:radial-gradient(ellipse at center,#10132cc2,#040818ec); backdrop-filter:blur(12px); padding:16px }
+.label { color:var(--ice); font:700 14px/1.4 Consolas,monospace; text-transform:uppercase; letter-spacing:3.5px }
+h2,p { margin:0 }
+h2 { font-size:clamp(32px,6vmin,54px); font-weight:750; letter-spacing:-1.6px; line-height:1.15 }
+#pause h2,#error h2 { margin:8px 0 5vh }
+.secondary { border:0; background:none; margin:8px 0 4.5vh; font-size:15px; box-shadow:none }
+.secondary svg { height:18px; color:var(--ice) }
+.shortcuts { margin-top:16px; color:#cbd0e2; font-size:14px }
+i { color:var(--ice); font-style:normal; margin:0 6px }
+#inspect {
+  background:radial-gradient(ellipse at 50% 48%,#223759df,#090e24e8 68%,#080a1bed);
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  padding:calc(env(safe-area-inset-top,0px) + 6vh) 0 var(--bottom)
+}
+#inspect header { padding:0 64px }
+#inspect h2 { margin-top:6px; font-size:clamp(25px,5vmin,44px) }
+#object { width:min(100vw,95vh); height:100%; touch-action:none; cursor:grab; filter:drop-shadow(0 12px 22px #020414a6) }
+#object:active { cursor:grabbing }
+#inspect footer { font-size:clamp(14px,2.25vmin,17px); padding:0 20px }
+.turn { color:var(--ice); gap:8px; margin-top:12px; font-size:14px }
+#error { background:#0a1021 }
+#error p { max-width:400px; margin-bottom:30px; color:#d5dbef }
+@media (hover:hover) {
+  .primary:hover { background:#c2fff8 }
+  .pill:hover:not(:disabled),.secondary:hover { background:#133446; border-color:var(--ice) }
+}
+@media (max-width:700px),(max-height:500px) {
+  .cta:before,.cta:after { display:none }
+  .primary { width:min(249px,86vw); height:54px; font-size:15px; gap:16px }
+  [data-action=sound] { font-size:13px; padding:0 14px }
+  #arrival { gap:3vh }
+  .guide { max-width:92vw; row-gap:6px }
+  .label { font-size:12px; letter-spacing:2px }
+  #inspect header { padding:0 62px }
+  #inspect h2 { letter-spacing:-.65px }
+}
+@media (max-width:370px) {
+  .touch #prompt { bottom:calc(env(safe-area-inset-bottom,0px) + 156px); right:14px }
+  #inspect header { padding:0 45px }
+}
+@media (max-height:500px) {
+  #pause h2,#error h2 { margin:1vh 0 4vh }
+  .secondary { margin:4px 0 2vh }
+  #inspect { padding-top:var(--top); padding-bottom:3vh }
+  #inspect h2 { margin-top:1px }
+  .turn,.shortcuts { margin-top:5px }
+  #arrival { background:linear-gradient(0deg,#030617f7,transparent 46%) }
+}

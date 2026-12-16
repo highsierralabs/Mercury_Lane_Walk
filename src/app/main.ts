@@ -1,0 +1,179 @@
+import type { Mode, Pose, Street, Soundscape, Controller } from '../contracts';
+import { loadMarket, loadSounds } from '../contracts/packet';
+import { createStreet } from '../render';
+import { createController } from '../movement';
+import { createSound } from '../sound';
+import { nearby } from '../inspection';
+import { mount } from './hud';
+import { createStage } from './stage';
+
+const root=document.getElementById('app')!;
+const touch=navigator.maxTouchPoints>0 || matchMedia('(pointer: coarse)').matches;
+const ui=mount(root,touch);
+const events=new AbortController();
+const {signal}=events;
+const stage=createStage(ui.object,signal);
+let mode:Mode='arrival', muted=false, unavailable=false, firstWalk=true;
+let frame=0, last=0, seconds=3.45, hintUntil=0;
+let street:Street, control:Controller, audio:Soundscape;
+let dirty=true;
+
+function dispose() {
+  if(signal.aborted)return;
+  events.abort();
+  cancelAnimationFrame(frame);
+  control?.dispose();
+  audio?.dispose();
+  stage.dispose();
+  street?.dispose();
+}
+function fail() {
+  if(signal.aborted)return;
+  mode='error';
+  ui.show(mode);
+  ui.button('retry').onclick=()=>location.reload();
+  dispose();
+}
+function arrival():Pose {
+  const aspect=root.clientWidth/Math.max(1,root.clientHeight);
+  const drift=.08*Math.sin(seconds*.28);
+  if(aspect>=1)return {x:drift,y:-8.45,z:4.43,yaw:0,pitch:-.128};
+  const distance=Math.max(9.25,5.54/Math.max(.36,aspect));
+  return {x:drift,y:-distance,z:5.15,yaw:0,pitch:-.167};
+}
+function resize() {
+  if(signal.aborted)return;
+  try {
+    street.resize(root.clientWidth,root.clientHeight);
+    stage.resize();
+    dirty=true;
+  } catch { fail() }
+}
+function setMode(next:Mode) {
+  if(signal.aborted)return;
+  if(mode==='inspect')stage.close();
+  mode=next;
+  ui.show(mode);
+  control.setActive(mode==='walk',mode==='walk'&&!touch);
+  audio.setPaused(mode==='pause');
+  last=0;
+  dirty=true;
+}
+function walk() {
+  if(signal.aborted)return;
+  setMode('walk');
+  hintUntil=0;
+  audio.update(control.pose);
+  void audio.start().catch(()=>{
+    unavailable=true;
+    ui.setSound(muted,true);
+    if(mode==='walk')hint('Sound unavailable',3);
+  });
+  if(firstWalk){
+    firstWalk=false;
+    hint(touch?'Swipe to look around':'Drag to look · Walk up to a stall',4);
+  }
+}
+function hint(label:string,duration:number){
+  ui.hint.textContent=label;
+  hintUntil=seconds+duration;
+}
+function pause(){
+  if(mode==='walk'||mode==='inspect')setMode('pause');
+}
+function reset(){
+  control.reset();
+  if(mode!=='walk')walk();
+  hint('Back at the entrance',1.7);
+}
+function mute(){
+  if(unavailable)return;
+  muted=!muted;
+  audio.setMuted(muted);
+  ui.setSound(muted);
+  if(mode==='walk')hint(muted?'Sound off':'Sound on',1.5);
+}
+function inspect(){
+  if(mode!=='walk')return;
+  const item=nearby(control.pose);
+  if(!item)return;
+  setMode('inspect');
+  ui.describe(item);
+  try {stage.open(item)} catch { fail() }
+}
+
+function tick(now:number) {
+  if(signal.aborted)return;
+  const dt=last ? Math.max(0,Math.min(.1,(now-last)/1000)) : 0;
+  last=now;
+  try {
+    if(mode==='walk'||mode==='arrival')seconds+=dt;
+    if(mode==='walk'){
+      control.step(dt);
+      audio.update(control.pose);
+      const item=nearby(control.pose);
+      ui.suggest(item);
+      ui.hint.hidden=!!item || seconds>=hintUntil;
+    }
+    if(mode==='arrival'||mode==='walk'||dirty){
+      street.draw(mode==='arrival'?arrival():control.pose,seconds);
+      dirty=false;
+    }
+    if(mode==='inspect')stage.draw(dt);
+    frame=requestAnimationFrame(tick);
+  } catch {fail()}
+}
+
+function bind() {
+  for(const [name,action] of Object.entries({enter:walk,resume:walk,close:walk,reset,pause,sound:mute,inspect})){
+    ui.button(name).addEventListener('click',action,{signal});
+  }
+  ui.street.addEventListener('click',()=>{
+    if(document.pointerLockElement===ui.street)inspect();
+  },{signal});
+  window.addEventListener('keydown',e=>{
+    if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+    switch(e.code){
+      case 'KeyM':mute(); break;
+      case 'Enter':
+        if(document.activeElement instanceof HTMLButtonElement)return;
+        if(mode==='arrival'||mode==='pause')walk();else return;
+        break;
+      case 'KeyR':if(mode==='arrival')return;reset();break;
+      case 'KeyE':if(mode==='inspect')walk();else inspect();break;
+      case 'Escape':case 'KeyP':
+        if(mode==='pause')walk();
+        else if(mode==='inspect'&&e.code==='Escape')walk();
+        else pause();
+        break;
+      default:return;
+    }
+    e.preventDefault();
+  },{signal});
+  document.addEventListener('pointerlockchange',()=>{
+    if(document.pointerLockElement===ui.street&&ui.hint.textContent?.startsWith('Drag'))
+      ui.hint.textContent='Move the mouse to look · Walk up to a stall';
+  },{signal});
+  window.addEventListener('blur',pause,{signal});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal});
+  window.addEventListener('resize',resize,{signal});
+  window.addEventListener('pagehide',event=>{
+    if(event.persisted)pause();
+    else dispose();
+  },{signal});
+  for(const canvas of [ui.street,ui.object])canvas.addEventListener('webglcontextlost',fail,{signal});
+}
+
+async function start(){
+  if(!window.WebGL2RenderingContext)throw Error('WebGL 2 unavailable');
+  const data=await loadMarket();
+  audio=createSound(loadSounds());
+  control=createController({surface:ui.street,touchHost:ui.host,touch,obstacles:data.obstacles,onLockLost:pause});
+  street=createStreet(ui.street,data,touch);
+  bind();
+  resize();
+  if(signal.aborted)return;
+  tick(performance.now());
+  if(!signal.aborted)ui.show('arrival');
+}
+void start().catch(fail);
