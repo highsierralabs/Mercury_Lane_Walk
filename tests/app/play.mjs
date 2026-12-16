@@ -22,6 +22,23 @@ export function lit(image){
 }
 // Drive real inputs on the bundled file. A controlled frame clock makes held
 // keys reproducible. Probe camera uniforms and the output signal passively.
+export function observeCamera(){
+  const proto=WebGL2RenderingContext.prototype;
+  const get=proto.getUniformLocation, upload=proto.uniformMatrix4fv;
+  const views=new WeakSet();
+  proto.getUniformLocation=function(program,name){
+    const loc=get.apply(this,arguments);
+    if(loc && name==='viewMatrix' && this.canvas.id==='street')views.add(loc);
+    return loc;
+  };
+  proto.uniformMatrix4fv=function(loc,transpose,m){
+    if(views.has(loc)){
+      const pos=[0,4,8].map(i=>-(m[i]*m[12]+m[i+1]*m[13]+m[i+2]*m[14]));
+      if(pos[2]>0)window.camera=[...pos,-m[2],-m[6],-m[10]];
+    }
+    return upload.apply(this,arguments);
+  };
+}
 function instruments(){
   const native=window.requestAnimationFrame.bind(window);
   const next=new Map();
@@ -37,21 +54,6 @@ function instruments(){
       next.clear();
       for(const fn of batch)fn(time);
     }while(ms>.00001);
-  };
-  const proto=WebGL2RenderingContext.prototype;
-  const get=proto.getUniformLocation, upload=proto.uniformMatrix4fv;
-  const views=new WeakSet();
-  proto.getUniformLocation=function(program,name){
-    const loc=get.apply(this,arguments);
-    if(loc && name==='viewMatrix' && this.canvas.id==='street')views.add(loc);
-    return loc;
-  };
-  proto.uniformMatrix4fv=function(loc,transpose,m){
-    if(views.has(loc)){
-      const pos=[0,4,8].map(i=>-(m[i]*m[12]+m[i+1]*m[13]+m[i+2]*m[14]));
-      if(pos[2]>0)window.camera=[...pos,-m[2],-m[6],-m[10]];
-    }
-    return upload.apply(this,arguments);
   };
   const connect=AudioNode.prototype.connect;
   AudioNode.prototype.connect=function(node){
@@ -78,6 +80,7 @@ export async function play(file,width,height,fn,touch=false){
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,280))});
     page.setDefaultTimeout(9000);
+    await page.addInitScript(observeCamera);
     await page.addInitScript(instruments);
     await page.goto(url,{timeout:90000});
     const action=name=>page.locator('[data-action="'+name+'"]');

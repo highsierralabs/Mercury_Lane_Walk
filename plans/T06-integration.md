@@ -57,6 +57,8 @@ Build into ignored output and retest the same bytes. Do not patch the emitted fi
 
 - [x] 2026-12-16 · Discovery items 1–3. The arrival view drifts. Keep its check, and measure a stationary crossing as the user turns back to the street. A repeated frame failed the change check, real traffic changed 0.149 of samples over 1.46 s. Look at individual activity separately. A fine primary pointer with five simulated touch points originally hid keys, a simulated missing gain method gave silence, and forced graphics loss showed startup advice. The combined reproduction now passes. Show a distinct interruption message and pause until WebGL returns. With the same visit preserved, the before/after view difference was 0.032. The user can reload if the browser never restores the context. Physical hybrid machines and OS background evictions remain untested.
 
+- [x] 2026-12-16 · Confirmation only. The pixel tolerance did not prove exact position. Reuse the passive WebGL probe in the same recovery case. Checked that a reset vector fails, then observed all six components match after restoration at y = 0.88319 m. The app SHA-256 remained 684c5dcc98d8e0ff26ae4ad8ad49e3007ebb85b615d2c1a5b420461144fbd1fe.
+
 ## 9. Surprises and discoveries
 
 15:45 UTC · After a swipe the prompt received pointerdown, pointerup and touchend, with no compatibility click even 380 ms later. Waiting for the compositor didn't change it. One product repair, bind deliberate touch releases directly and suppress their compatibility click. The original after-swipe repro then passed on all three touch sizes. The hint no longer covers the thumb pad.
