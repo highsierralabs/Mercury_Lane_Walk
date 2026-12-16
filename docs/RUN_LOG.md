@@ -91,6 +91,10 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 15:50:25 · All 12 exported faults rejected, baseline green. No fault files in the repository · 51.4 active min · 13%.
 
+- 15:52:07 · Committed T06 gate green in 37.5 s. Pushed b35fc0d to the verified public origin · 53.1 active min · 13%.
+
+- 16:01:55 · Newcomer pass finished. T07 reconciled. Start the exclusive polish window, with a 45-minute floor and a 90-minute deadline subject to the exhaustion rule · 62.9 active min · 14%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -118,6 +122,12 @@ Use one public source repository and its own linked Pages site. This supersedes 
 - T00 ran alone. The orchestrator ran the foundation gate and the expected missing-package failure.
 - T01, T03 and T04 went to fresh conversion, movement and sound workers. The orchestrator built T02. After sound completed, a fourth worker took T05. All used the shared contracts with separate paths. The orchestrator rechecked each module, inspected graphics and read signal and movement evidence. No changes to the supplied project.
 - Raw packets and code for tests outside this project stay in the private review directory. The separate newcomer folder has its own offline installation of the browser driver and PNG reader.
+
+### Newcomer pass
+
+A fresh Codex worker with an isolated byte-identical production copy of 1b143b9, the promises in §1, workspace instructions and its own browser driver. It reported seeing no app code, design or implementation notes. It used the app in real time, reached the club doors and returned to the curb, found and turned all three pieces, checked sliding, boundaries and menus, saw rain, people, cooking, traffic and projections, and tried two-finger controls, cancellation, pause while moving and radio viewing in emulated phone orientations. Both contexts closed. No blockers or incidents. It did not establish audio quality, native focus handling, device performance or physical Android operation.
+
+T07 takes the findings. Weakest was discovery from a phone on the centre line. Two unexplained tag schemes, a partly floating tape, a close umbrella, small radio print, a mirrored sign and a narrow-looking gap near Fin & Fire were also reported. Walking down the centre worked. I inspected the images and verified the public stall tags against the supplied shop table.
 
 ## Reviews
 
