@@ -8,7 +8,9 @@ import { mount } from './hud';
 import { createStage } from './stage';
 
 const root=document.getElementById('app')!;
-const touch=navigator.maxTouchPoints>0 || matchMedia('(pointer: coarse)').matches;
+// A touchscreen can be secondary to a laptop's mouse or trackpad.
+const touch=matchMedia('(pointer: coarse)').matches ||
+  (navigator.maxTouchPoints>0&&!matchMedia('(pointer: fine)').matches);
 const ui=mount(root,touch,items);
 const events=new AbortController();
 const {signal}=events;
@@ -17,6 +19,7 @@ let mode:Mode='arrival', muted=false, unavailable=false, firstWalk=true;
 let frame=0, last=0, seconds=3.45, hintUntil=0;
 let street:Street, control:Controller, audio:Soundscape;
 let dirty=true;
+const interrupted=new Set<HTMLCanvasElement>();
 
 function dispose() {
   if(signal.aborted)return;
@@ -30,6 +33,7 @@ function dispose() {
 function fail() {
   if(signal.aborted)return;
   mode='error';
+  ui.message('Unable to open the market','Try reloading or open the full page in Chrome with hardware acceleration and WebGL 2 enabled.');
   ui.show(mode);
   ui.button('retry').onclick=()=>location.reload();
   dispose();
@@ -42,7 +46,7 @@ function arrival():Pose {
   return {x:drift,y:-distance,z:5.15,yaw:0,pitch:-.195};
 }
 function resize() {
-  if(signal.aborted)return;
+  if(signal.aborted||interrupted.size)return;
   try {
     street.resize(root.clientWidth,root.clientHeight);
     stage.resize();
@@ -103,7 +107,7 @@ function inspect(){
 }
 
 function tick(now:number) {
-  if(signal.aborted)return;
+  if(signal.aborted||interrupted.size)return;
   const dt=last ? Math.max(0,Math.min(.1,(now-last)/1000)) : 0;
   last=now;
   try {
@@ -124,7 +128,28 @@ function tick(now:number) {
   } catch {fail()}
 }
 
+function bindGraphics(canvas:HTMLCanvasElement) {
+  // Three recreates its GPU state on restoration. Keep the pose and clock,
+  // suspend input and sound, and wait for both canvases before repainting.
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    interrupted.add(canvas);
+    cancelAnimationFrame(frame);
+    pause();
+    ui.message('Graphics interrupted','Waiting for your browser to restore graphics. If this continues, reload to return to the entrance.');
+    ui.show('error');
+  },{signal});
+  canvas.addEventListener('webglcontextrestored',()=>{
+    if(!interrupted.delete(canvas)||interrupted.size)return;
+    ui.show(mode);
+    resize();
+    last=0;
+    if(!signal.aborted)frame=requestAnimationFrame(tick);
+  },{signal});
+}
+
 function bind() {
+  ui.button('retry').onclick=()=>location.reload();
   for(const [name,action] of Object.entries({enter:walk,resume:walk,close:walk,reset,pause,sound:mute,inspect})){
     const button=ui.button(name);
     // A second finger or a preceding swipe can suppress a compatibility
@@ -148,7 +173,7 @@ function bind() {
     if(document.pointerLockElement===ui.street)inspect();
   },{signal});
   window.addEventListener('keydown',e=>{
-    if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+    if(interrupted.size||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
     switch(e.code){
       case 'KeyM':mute(); break;
       case 'Enter':
@@ -177,7 +202,7 @@ function bind() {
     if(event.persisted)pause();
     else dispose();
   },{signal});
-  for(const canvas of [ui.street,ui.object])canvas.addEventListener('webglcontextlost',fail,{signal});
+  for(const canvas of [ui.street,ui.object])bindGraphics(canvas);
 }
 
 async function start(){

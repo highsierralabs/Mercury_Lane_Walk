@@ -115,7 +115,7 @@ export async function desktop({page,action,press,advance,pose,mode,shot,keys,lev
   const title=await shot('title');
   assert(lit(title)>.065,'Gateway is missing');
   await advance(1450);
-  assert(difference(title,await shot('traffic'))>.012,'Parked street is frozen');
+  assert(difference(title,await shot('traffic'))>.012,'Arrival view is frozen');
   await press('enter');await advance(0);await mode('walk');
   const entrance=await pose();
   closeTo(entrance,[0,-1.12,1.65,0,.998,.065]);
@@ -169,7 +169,15 @@ export async function desktop({page,action,press,advance,pose,mode,shot,keys,lev
   };
   await back(0,55);await back(1.4,55);await back(1.4,40);await shot('reverse');
   await back(1.4,32);await back(-1,32);await back(-1,7);await back(0,7);await shot('gate');
-  await back(0,-1.12);await shot('road');
+  await back(0,-1.12);
+  // The entrance camera drifts. Here the camera is stationary and traffic
+  // passes right across the view. Ignore small changes from rain and light.
+  const still=await pose(),road=await shot('road');
+  await advance(1460);
+  closeTo(await pose(),still,.001);
+  const traffic=difference(road,await shot('road-later'));
+  console.log('Stationary crossing, changed fraction',traffic);
+  assert(traffic>.06,'No substantial traffic across the stationary view');
   await page.keyboard.down('w');await advance(480);
   await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
   await mode('pause');await advance(0);await level(false);

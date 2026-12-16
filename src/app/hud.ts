@@ -52,8 +52,8 @@ export function mount(root:HTMLElement, touch:boolean, stock:Item[]) {
     </section>
     <button data-action="sound" class="pill" hidden></button>
     <section id="error" class="layer dim" role="alert" hidden>
-      <div class="label">Mercury Lane</div><h2>Unable to open the market</h2>
-      <p>Try reloading or open the full page in Chrome with hardware acceleration and WebGL 2 enabled.</p>
+      <div class="label">Mercury Lane</div><h2 id="failure-title"></h2>
+      <p id="failure-detail"></p>
       <button data-action="retry" class="primary">Reload ${arrow}</button>
     </section>`);
   const byId = (id:string)=>document.getElementById(id)!;
@@ -108,6 +108,10 @@ export function mount(root:HTMLElement, touch:boolean, stock:Item[]) {
     byId('piece').textContent=item.name;
     byId('detail').textContent=item.detail;
   }
-  return {button,setSound,suggest,describe,show,hint,host:byId('controls'),
+  function message(title:string,detail:string) {
+    byId('failure-title').textContent=title;
+    byId('failure-detail').textContent=detail;
+  }
+  return {button,setSound,suggest,describe,show,message,hint,host:byId('controls'),
     street:byId('street') as HTMLCanvasElement, object:byId('object') as HTMLCanvasElement};
 }
