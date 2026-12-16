@@ -1,7 +1,7 @@
 ---
 id: T04-sound
 title: Five-source market sound
-status: ready
+status: done
 depends_on: [T00]
 owns: [src/sound/**, audio/**, assets/sound/**, tests/sound/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -44,15 +44,19 @@ Regenerate derived audio from the verified recordings into scratch. Keep the las
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
 - [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
-- [ ] M1 and M2 after approval and dependencies.
+- [x] 2026-12-16 15:18 UTC · Started after T00. Read the contracts, source recording manifest and ownership rules. Target handoff by 15:50 UTC.
+- [x] 2026-12-16 15:21 UTC · M1. Matched source SHA-256 hashes. Prepared 1,510,464 bytes of Ogg Opus. Measured decoded levels and inspected Chromium seams.
+- [x] 2026-12-16 15:26 UTC · M2. Implemented the gesture-started mixer and accepted the T04 check. Rebuilding from the recordings produced identical hashes. The final browser check averages six short windows at each location to reduce sensitivity to individual transients.
 
 ## 9. Surprises and discoveries
 
-None yet.
+2026-12-16 · Chromium at both 44.1 and 48 kHz decoded every loop with no leading or trailing zero frames. The compressed club and traffic loops had small seam steps larger than their typical sample-to-sample changes. Smooth these residuals on decode.
 
 ## 10. Decision log
 
 2026-12-16 · Mix separate recordings because a fixed film mix cannot follow the player.
+
+2026-12-16 · Bass onset spacing indicated 114 bpm. Cut a whole 16 bars, crossfade before the kick and use different periods for the field recordings. Keep diffuse rain and voices in stereo, then place the three directional sources in the listener's frame. Kitchen coordinates supplied by the orchestrator from the set layout.
 
 ## 11. Contract change requests
 
@@ -60,4 +64,16 @@ None.
 
 ## 12. Outcomes and retrospective
 
-Pending approval and execution.
+2026-12-16 · M1. FFmpeg 9 decoded the five new files, 23.600 to 43.800 s. Whole-loop RMS was −19.3 to −19.0 dBFS, maximum peak −0.9 dBFS. Adjacent 100 ms windows across each seam differed by at most 2.3 dB. These are signal measurements. Human listening and physical speakers remain unverified.
+
+2026-12-16 · M2. `npm run task -- T04` passed in 7.1 s, one R4 case, after passing in 6.7 s with the earlier single-window meter. Offline Chromium ran in an isolated touch-enabled 412 × 869 profile. The probe reported ANGLE D3D11 on the RTX 4070 SUPER. There was no AudioContext before the tap. All loaded loop endpoints matched after smoothing. The final run measured these RMS amplitudes from the connected Web Audio graph.
+
+| Stop | Output | Rain | Crowd | Wok | Traffic | Music | Muted output |
+|---|---|---|---|---|---|---|---|
+| Curb | .0374 | .0191 | .0116 | .0010 | .0353 | .0007 | 0 |
+| W2 | .0410 | .0160 | .0216 | .0358 | .0083 | .0015 | 0 |
+| Club | .0649 | .0175 | .0136 | .0020 | .0006 | .0685 | 0 |
+
+Turning at W2 changed left/right cooking from .0552/.0164 to .0158/.0529. Pause produced zero and suspended the context. The next tap restored output (.0479) with one context and five source starts across both gestures. The isolated check does not establish integrated controls, physical Android playback, perceived balance or subjective seam quality. Integration can use the same passive analyser taps on the production page.
+
+2026-12-16 · Work ran approximately 15:18–15:26 UTC, including about two minutes of check-only work. Closed the isolated browser contexts. No failed repairs, incidents or contract changes. Credits and reproduction instructions are in [audio/README.md](../audio/README.md).
