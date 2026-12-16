@@ -1,5 +1,5 @@
-import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
-import {bundle} from './support.mjs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {bundle,soundFile} from './support.mjs';
 
 const fixture=process.argv.includes('--fixture');
 const src=fixture?'fixtures/main.ts':'src/app/main.ts';
@@ -10,10 +10,7 @@ function embed(id,file){
   return '<script id="lane-'+id+'" type="application/octet-stream">'+bytes.toString('base64')+'</script>';
 }
 const data=fixture?'':embed('market','assets/market/lane.gz')+
-  ['rain','crowd','wok','traffic','club'].map(k=>{
-    const base='assets/sound/'+k;
-    return embed(k,base+(existsSync(base+'.mp3')?'.mp3':'.ogg'));
-  }).join('');
+  ['rain','crowd','wok','traffic','club'].map(k=>embed(k,soundFile(k))).join('');
 const logo='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 54" fill="none" stroke-linejoin="round" stroke-width="2.6"><g stroke="#80fff2"><path d="M43 29 31 16 3 4l9 21 18 8 13-4-12 16-13-5-5-14M45 29l12-13L85 4l-9 21-18 8-13-4 12 16 13-5 5-14"/><path d="M31 16l-1 17L3 4m54 12 1 17L85 4"/></g><path d="M44 43V25l-7-10m7 10 7-10" stroke="#ff797d" stroke-width="3.5"/></svg>';
 const splash=fixture?'':'<div role="status" id="loading" style="position:fixed;inset:0;display:grid;justify-items:center;align-content:center;gap:18px;text-transform:uppercase;font:600 12px monospace;letter-spacing:3px;color:#affff4"><div style="width:96px;filter:drop-shadow(0 0 14px #65e1dd65)">'+logo+'</div>Loading Mercury Lane<div style="height:2px;width:206px;background:#1a3949;overflow:hidden"><div style="height:100%;width:42%;background:#83fff2;animation:load 1.2s ease-in-out infinite alternate"></div></div></div>';
 const read=path=>readFileSync(path,'utf8').replaceAll('\r\n','\n').trim();

@@ -1,7 +1,12 @@
 import {build} from 'esbuild';
 import {chromium} from 'playwright';
-import {mkdirSync,mkdtempSync} from 'node:fs';
+import {existsSync,mkdirSync,mkdtempSync} from 'node:fs';
 import {resolve} from 'node:path';
+
+export function soundFile(key) {
+  const base='assets/sound/'+key;
+  return base+(existsSync(base+'.mp3')?'.mp3':'.ogg');
+}
 
 export async function bundle(entry,extra={}) {
   return (await build({entryPoints:[entry],bundle:true,write:false,format:'iife',globalName:'Lane',

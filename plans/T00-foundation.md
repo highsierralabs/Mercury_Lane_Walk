@@ -48,6 +48,8 @@ Regenerate disposable fixture output from pinned sources. Preserve the ownership
 
 - [x] 15:30 UTC · Prepared the build template for inline source notices and a loading state before the packet streams. T00 fixture still green. Check the populated release in T06. No interface changes.
 
+- [x] 2026-12-16 · Discovery items 5 and 6. Use one source for the build and mixer fixture's MP3-first file selection. The release link checker explicitly covers local paths. Confirmed that it never promises a review of prose. Read instructions and attribution manually at release.
+
 ## 9. Surprises and discoveries
 
 None yet.
