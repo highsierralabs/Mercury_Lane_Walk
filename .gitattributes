@@ -1,0 +1,9 @@
+# Keep LF in the working tree on every checkout, whatever core.autocrlf says.
+* text=auto eol=lf
+*.jpg binary
+*.gif binary
+*.gz binary
+*.ogg binary
+*.mp3 binary
+*.woff2 binary
+*.blend binary

@@ -1,0 +1,10 @@
+node_modules/
+.scratch/
+dist/
+*.blend[0-9]*
+*.pyc
+__pycache__/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
