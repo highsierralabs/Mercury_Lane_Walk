@@ -1,7 +1,7 @@
 ---
 id: T02-render
 title: Street lighting and rendering
-status: ready
+status: done
 depends_on: [T00]
 owns: [src/render/**, tests/render/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -44,11 +44,13 @@ Rebuild from source and a validated packet. Revert a failed visual experiment wi
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
 - [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
-- [ ] M1 and M2 after approval and dependencies.
+- [x] 15:23 UTC · M1. Fixture shader and real geometry exercised. Classified source parts by material and region with a bounded lamp table. GPU preview shows wet pavement, copper and cyan spill, labels and visible faces.
+- [x] 15:25 UTC · M2. Full packet rendered at street, gate, tape shop, wok and club. Inspected portrait and landscape. Exposed two issues for polish, sign glare and transparent reversed lettering.
+- [x] 15:29 UTC · npm run task -- T02 passed type checking. The isolated rendering fixture used the actual converted packet. Measured a median 8 ms animation-frame interval in one 25-interval moving-camera sample on this desktop GPU. No automated visual quality inference.
 
 ## 9. Surprises and discoveries
 
-None yet.
+2026-12-16 · The original scene's one-sided entrance wordmark reads in reverse from the market. This is visible through the glass in the source layout. The first type check required an explicit batch array type. Source lamps belonging to a vehicle do not stay put, so bind headlight pools and shadowing to coachwork positions.
 
 ## 10. Decision log
 
@@ -60,4 +62,4 @@ None.
 
 ## 12. Outcomes and retrospective
 
-Pending approval and execution.
+The real geometry, wet reflected signs, car lights, airborne projections and steam were visible in Chromium. Inspected 1344×756 and 412×850 views under .scratch/T02. hot1 and hot2 at 2.00 and 3.37 seconds showed the wok gesture move, fire and steam shift. Camera looked back to the crossing and up to the cabling. A lower resolution reflection, less distant detail and fewer raindrops reduce the touch profile's work. No physical Android GPU test. Renderer lighting uses a local subset of area lights, with procedural burner flicker, moving beam pools and soft contact shading. No promise of replica Cycles shadows or perfect moving-person avoidance.
