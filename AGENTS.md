@@ -8,7 +8,7 @@ Use PowerShell from the app root. Inspect `git status -sb` before work. This is 
 
 [O] Ran `npm install --offline --ignore-scripts --no-audit --no-fund` with a warm cache and `npm ls --depth=0`. For a fresh clone use the lockfile. Run `node scripts/plans-check.mjs --unowned` from the root. The checker counts tracked and unignored untracked paths.
 
-[O] `npm run build -- --fixture` builds the transport fixture. `npm run check` checks the tree. `npm run task -- T00` checks foundation (substitute your plan id). `npm test` runs logic. `npm run verify:release` rejects an absent package. [I] At integration `npm run build` emits dist/index.html, the gate uses tests/app/walk.mjs and waits for [data-action="enter"]:enabled, and the packaged check uses tests/app/release.mjs. Read src/contracts/README.md for exact entry points. Never run the shared gate or package while a sibling is writing.
+[O] `npm run build -- --fixture` builds the transport fixture. `npm run check` checks the tree. `npm run task -- T00` checks foundation (substitute your plan id). `npm test` runs logic. `npm run verify:release` rejects an absent package. [O] At integration `npm run build` emits dist/index.html, the gate uses tests/app/walk.mjs and waits for [data-action="enter"]:enabled, and the packaged check uses tests/app/release.mjs. Read src/contracts/README.md for exact entry points. Never run the shared gate or package while a sibling is writing.
 
 ## Stack
 
@@ -23,6 +23,9 @@ Use PowerShell from the app root. Inspect `git status -sb` before work. This is 
 - [O] The decoded production packet has 55 collision discs. A passing route uses the west side at x = −1 from y = 7 to 32, then the east side at x = 1.4 until y = 55, then the centre to the club. The movement plan records counter approaches.
 - [O] The street renderer expects a canvas with CSS dimensions. Call resize on initial paint and viewport changes. The motion packet uses shared parent cycles and bounded vehicle wraps. Use elapsed seconds. Separate the paused clock from audio resume and call sound.start in the user gesture.
 - [O] The source scene and sounds regenerate byte-for-byte here with the pinned tools. Background conversion looks up original material IDs. Do not export moving lamps as fixed headlights or mix a single film soundtrack.
+
+- [O] A swipe can suppress the next compatibility click in emulated Android Chromium. Use the touch pointer release for deliberate button actions. Allow compositor delivery after CDP contacts. Integration tests observe screenshots, submitted camera uniforms and final Web Audio output from the actual compiled file. They control animation timestamps for travel. Measure timing without that clock.
+- [O] Exhibit models face positive Z in a separate Y-up view. A warmed Three.js stage kept one shared DFG texture after cleanup. The inspection test compares against the same empty warmed scene.
 
 ## Run governance
 

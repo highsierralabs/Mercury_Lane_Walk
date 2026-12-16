@@ -82,6 +82,15 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 15:39:20 · T05 accepted against final illuminated models and the warmed empty viewer. Wave gate due by 15:49 UTC · 40.3 active min · 13%.
 
+- 15:39:53 · T01–T05 gate passed 8 tests plus the offline fixture in 13.6 s. Begin T06 · 40.9 active min · 13%.
+
+- 15:43:06 · T06 M1 compiled. First standalone file opened on four viewports. Production test and fault work begins with a 15-minute check-only cap and a 15:58 UTC working deadline, exclusive of product repairs · 44.1 active min · 13%.
+
+- 15:47:01 · Production task check passed all layouts and disabled graphics in 26.3 s · 48 active min · 13%.
+- 15:49:09 · Full gate on unchanged export of 1b143b9 passed in 37.2 s. Started disposable fault variants and a newcomer pass against a separate matching copy · 50.1 active min · 13%.
+
+- 15:50:25 · All 12 exported faults rejected, baseline green. No fault files in the repository · 51.4 active min · 13%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.

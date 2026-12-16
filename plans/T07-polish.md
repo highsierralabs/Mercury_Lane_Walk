@@ -47,6 +47,10 @@ Keep the initial captures and exact settings. Undo only the current trial if it 
 - [ ] 15:23 · In the initial renderer's lane and gate studies the street reads well but glare on the sign can obscure thin letters. Inspect the mobile gate at final scale with the menu in place. Look for wet paving shimmer and dark faces along the queue.
 - [ ] 15:25 · Compare reverse sign, passing people, car shadow placement, club approach and the motion of steam on the integrated view. The transparent one-sided gate reads backwards from inside. Assess it in context.
 
+- [ ] 15:49 · Inspect the live title at wide and tall aspects, including the gate's legibility while the hologram is at its brightest. Compare the right side of the portrait entrance and the phone pad during first use. The original bottom hint collided with the pad, now it sits at the top.
+- [ ] 15:49 · The head-on route may pass outside the 3.1 m reach. Try a minimal clue for curious walkers and test the approach on both input types. Preserve model and selection contracts. Inspect obstructions and how the interface reads when the camera is very near the shutter, stall or a passing umbrella.
+- [ ] 15:49 · Check the live exhibits for visible front, reverse and spine, phone landscape scale, and the shortest pause layout. Compare the palette and thumb clearance of the walk, pause, prompt and menu.
+
 ## 9. Surprises and discoveries
 
 None yet.
