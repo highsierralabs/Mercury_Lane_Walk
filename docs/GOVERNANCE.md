@@ -1,0 +1,35 @@
+# Repository governance
+
+This repository follows the git governance baseline, version 1.1
+(https://github.com/highsierralabs/Git_Governance/blob/main/BASELINE.md). Its thirteen
+rules and its rules for parallel work apply as written. This page records the settings
+it leaves open and anything this repository adds. A repository that runs parallel work
+on task branches adds three rows: worktree location, task branch names, and whether
+task branches are pushed.
+
+| Setting | Value |
+|---|---|
+| Branch cycle | Direct commits on `main` |
+| Who commits, and when | The operator requested a go-codex-go build. Only the orchestrator commits each finished unit through the first release tag `mercury-lane-walk-v1.0.0`, including during parallel work. After release, commit only on operator request. |
+| Commit unit | One finished plan milestone, task or run record |
+| Id scheme | Start the subject with a task or milestone (`T05: ` or `T05 M2: `) or `RUN: ` for the run files listed in `plans/README.md`. The hook checks the prefix. |
+| Attribution | Off |
+| Tag scheme | Annotated, immutable `mercury-lane-walk-design-<n>` and `mercury-lane-walk-vX.Y.Z` |
+| Line endings | LF-normalized (`* text=auto eol=lf`) |
+| Gate command | `npm run check` includes `node scripts/plans-check.mjs --unowned`. Until foundation, run only the ownership command. |
+| Who pushes, and when | Only the orchestrator, to the verified private origin after approval at gated milestones and release. Any other publication requires a separate decision. |
+| A push publishes | Treat as yes for scanning. The repository stays private. |
+| Gate-then-amend | Off |
+| Parallel work | Shared tree. Every plan owns disjoint paths. The orchestrator holds RUN. |
+
+## Hooks
+
+The hooks live in `.githooks/` and are switched on once per clone:
+
+    git config core.hooksPath .githooks
+
+They validate only. They never stage, write or commit.
+
+## Additions
+
+Each change goes through the owning plan. The agreement in `architecture.md` changes only with operator approval.
