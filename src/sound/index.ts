@@ -93,7 +93,12 @@ export const createSound:CreateSound = files => {
     if (!mix) return;
     const now = mix.master.context.currentTime;
     const gain = mix.master.gain;
-    gain.cancelAndHoldAtTime(now);
+    if(typeof gain.cancelAndHoldAtTime==='function')gain.cancelAndHoldAtTime(now);
+    else {
+      const current=gain.value;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(current,now);
+    }
     const silent = muted || paused;
     gain.linearRampToValueAtTime(silent ? 0 : 0.9, now+(silent ? 0.025 : 0.12));
   }

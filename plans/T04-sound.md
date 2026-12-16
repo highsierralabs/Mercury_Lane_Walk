@@ -48,6 +48,8 @@ Regenerate derived audio from the verified recordings into scratch. Keep the las
 - [x] 2026-12-16 15:21 UTC · M1. Matched source SHA-256 hashes. Prepared 1,510,464 bytes of Ogg Opus. Measured decoded levels and inspected Chromium seams.
 - [x] 2026-12-16 15:26 UTC · M2. Implemented the gesture-started mixer and accepted the T04 check. Rebuilding from the recordings produced identical hashes. The final browser check averages six short windows at each location to reduce sensitivity to individual transients.
 
+- [x] 2026-12-16 · Discovery items 4 and 5. Without cancelAndHoldAtTime the compiled walk was silent. Fall back to cancelScheduledValues and a held current level, then ramp. Sound and mute passed in the same simulated browser. A valid all-MP3 copy failed the original test on missing rain.ogg. The shared resolver corrected this. That disposable mixer check passed in 6 s. All shipped files remain Ogg Opus.
+
 ## 9. Surprises and discoveries
 
 2026-12-16 · Chromium at both 44.1 and 48 kHz decoded every loop with no leading or trailing zero frames. The compressed club and traffic loops had small seam steps larger than their typical sample-to-sample changes. Smooth these residuals on decode.

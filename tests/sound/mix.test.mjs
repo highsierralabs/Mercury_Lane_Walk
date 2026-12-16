@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {bundle, pageFor} from '../../scripts/support.mjs';
+import {bundle, pageFor, soundFile} from '../../scripts/support.mjs';
 
 test('R4 · touch entry, curb to kitchen to club, mute and resume', {timeout:30000}, async () => {
   const {context, page} = await pageFor('T04', {hasTouch:true, isMobile:true, viewport:{width:412,height:869}});
@@ -10,7 +10,7 @@ test('R4 · touch entry, curb to kitchen to club, mute and resume', {timeout:300
     await page.setContent('<button>Enter</button>');
     await page.addScriptTag({content:await bundle('src/sound/index.ts')});
     const files = Object.fromEntries(['rain','crowd','wok','traffic','club'].map(key =>
-      [key, readFileSync('assets/sound/'+key+'.ogg').toString('base64')]));
+      [key, readFileSync(soundFile(key)).toString('base64')]));
     await page.evaluate(encoded => {
       // Tap real PCM at the output and at each input of its final gain stage.
       // Leave the path to the device connected throughout.
