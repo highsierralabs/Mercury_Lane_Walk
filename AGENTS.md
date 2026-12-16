@@ -4,7 +4,7 @@ Read [architecture.md](architecture.md) §§1, 3–7 and your [plan](plans/READM
 
 ## Start here
 
-Use PowerShell from the app root. Inspect `git status -sb` before work. This is a separate project. The offered sibling Cyberpunk_alleyway_market is read-only. Never save into it, import its code with bytecode enabled or touch a live Blender session. No other project contents as inputs. No global changes, secrets, personal paths, user profiles, external publication or uploads. Only the orchestrator edits RUN files, manages dependencies, stages, commits, tags and pushes.
+Use PowerShell from the app root. Inspect `git status -sb` before work. This is a separate project. The offered sibling Cyberpunk_alleyway_market is read-only. Never save into it, import its code with bytecode enabled or touch a live Blender session. No other project contents as inputs. No global changes, secrets, personal paths, user profiles, publication or uploads beyond the approved private remote, selected review materials and release-only GitHub Pages deployment. Only the orchestrator edits RUN files, manages dependencies, stages, commits, tags and pushes.
 
 [O] Ran `npm install --offline --ignore-scripts --no-audit --no-fund` with a warm cache and `npm ls --depth=0`. For a fresh clone use the lockfile. Run `node scripts/plans-check.mjs --unowned` from the root. The checker counts tracked and unignored untracked paths.
 

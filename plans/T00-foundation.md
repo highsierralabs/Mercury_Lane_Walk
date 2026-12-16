@@ -1,7 +1,7 @@
 ---
 id: T00-foundation
 title: Build tools and shared interfaces
-status: draft
+status: ready
 depends_on: []
 owns: [package.json, package-lock.json, tsconfig.json, scripts/**, src/contracts/**, fixtures/**, tests/foundation/**]
 reads: [architecture.md, AGENTS.md]
@@ -43,6 +43,7 @@ Regenerate disposable fixture output from pinned sources. Preserve the ownership
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation. Stack and plan checker pinned at 020662b.
+- [x] 2026-12-16 · Reconciled task ownership and the approved GitHub Pages rider. A relative, inline build supports both delivery paths.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries

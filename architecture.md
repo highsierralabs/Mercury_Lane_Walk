@@ -2,7 +2,7 @@
 
 Walk through the original Mercury Lane night market at eye level. Step past the dumpling counter, turn toward a radio merchant, pick up a tape for a closer look, and follow the bass to the doors of Umbra.
 
-Status: design 1, put to the operator for approval, not yet approved
+Status: approved by the operator, 2026-12-16, tag mercury-lane-walk-design-1
 
 [O] observed locally · [N] neighbouring project guidance · [W] linked documentation · [I] intended or inferred. Design choices and targets are [I] until verified.
 
@@ -12,7 +12,7 @@ Status: design 1, put to the operator for approval, not yet approved
 
 - **A walkable night market.** Open the local release in a browser, enter at the curb and choose your own route in either direction. No installation for the player.
 - **A living street.** The view opens on an animated scene. An unobtrusive entry control starts the walk and enables sound. Inspect a few discoveries, or ignore them and keep walking.
-- **A private project and a portable copy.** Includes a guide, credits and the tools to reproduce the release.
+- **A playable GitHub Pages site, private source and a portable copy.** Includes a guide, credits and the tools to reproduce the release.
 
 ### Requirements
 
@@ -24,11 +24,11 @@ Status: design 1, put to the operator for approval, not yet approved
 | R4 | Hear rain and people, nearby cooking, traffic at the entrance and muffled music at the club. Perspective changes on the walk. The player can mute and restore sound. |
 | R5 | Optionally inspect a radio at Shortwave, a board at Patch Bay and a VHS cassette at Last Rewind. A nearby prompt leads to a rotatable 3D close-up. Closing it returns to the same place and direction. |
 | R6 | Enter, pause, resume and reset to the entrance on both control schemes. Interrupting a gesture or losing focus must not leave movement stuck. Report graphics startup failure with usable guidance. |
-| R7 | Deliver a self-contained browser app with desktop and Android opening instructions, source, credits, local milestones and tagged releases in the verified private repository. |
+| R7 | Deliver a self-contained browser app with desktop and Android opening instructions, source, credits, local milestones and tagged releases in the verified private repository. Publish the playable app on the operator’s github.io and verify it online. |
 
 ### Non-goals and gaps
 
-The playable area ends at the curb and club doors. No crossing into traffic, interiors, purchases, inventory, missions, accounts, multiplayer, hosted deployment or public release. No separate native binary. Adapt only the offered market and its assets. No other project content, paid service or new project license. Free-moving passers-by are scenery, with soft avoidance where practical. This is a walk among people, not a pedestrian physics simulation.
+The playable area ends at the curb and club doors. No crossing into traffic, interiors, purchases, inventory, missions, accounts, multiplayer, public source release or hosting beyond the requested GitHub Pages app. No separate native binary. Adapt only the offered market and its assets. No other project content, paid service or new project license. Free-moving passers-by are scenery, with soft avoidance where practical. This is a walk among people, not a pedestrian physics simulation.
 
 Real-time lighting and repeating gestures are interpretations of the film. No frame-for-frame Cycles match. Test Android-sized and touch-enabled layouts on desktop Chromium. Physical Android file handling, memory, thermal limits, touch feel and speaker balance remain unverified. No performance promise for a particular handset.
 
@@ -53,7 +53,7 @@ Real-time lighting and repeating gestures are interpretations of the film. No fr
 
 ## 3. System design
 
-Offline preparation reads the released Blender scene and recording files from the sibling market, never its scratch area. It produces compact geometry, motion, landmarks and loop data that are checked in with provenance. The app build uses those prepared inputs alone. A player needs only the exported HTML. No service or network fetch.
+Offline preparation reads the released Blender scene and recording files from the sibling market, never its scratch area. It produces compact geometry, motion, landmarks and loop data that are checked in with provenance. The app build uses those prepared inputs alone. A player opens the exported HTML locally or on GitHub Pages. No backend or runtime asset fetch. Only the release and required notices go on the public site.
 
 The entry point owns a single clock and state machine for arrival, exploration, inspection, pause and failure. It routes user intent through a controller that advances the grounded pose against simplified collision shapes. The same pose drives the camera, proximity prompts and audio mix. The renderer consumes the scene packet and time. Inspection draws a detailed matching object on a separate stage. The HUD reads state and emits intent. Feature modules share foundation contracts and do not import sibling implementations. Only integration composes them.
 
@@ -79,7 +79,7 @@ The following is the acceptance plan. Commands are planned until T00. Use produc
 | R4 | Sample rendered audio after a user gesture at street, kitchen and club. Compare contributions at the mixer and examine mute and resume output. This shows signal and perspective, not perceived balance. |
 | R5 | Approach each counter in the walk, open and rotate its recognizable item, close and verify the view and position. Check absent interaction away from the stalls. |
 | R6 | Pause, resume, reset, interrupt input mid-walk and try another gesture. Disable 3D APIs to check the failure screen. Inspect touch reach and overlap in both orientations. |
-| R7 | Open the packaged file locally with network blocked, compare to a clean build, check media and document references, check tags and remote privacy. A fresh tester uses a separate production copy. |
+| R7 | Open the packaged file locally with network blocked, compare to a clean build, check media and document references, check tags and remote privacy. Open the public github.io URL and play the deployed build. A fresh tester uses a separate production copy. |
 
 Run `node scripts/plans-check.mjs --unowned` until T00. Then `npm run check` gates ownership, compilation, tests and available production smoke checks. At integration require the complete app. Run `npm run verify:release` separately on the shipped file for desktop and emulated phone and tablet controls, picture, audio, packaging and documentation. Record actual cases, exceptions and observed limits. Check the remote after delivery.
 
@@ -87,7 +87,7 @@ Full budget per the skill. Up to three cases per requirement before device multi
 
 ## 7. What is agreed
 
-Proposed to the operator; not yet approved. Only the operator can change these rows. Record other adjustments in §9 or in the owning plan.
+Approved by the operator on 2026-12-16 (tag `mercury-lane-walk-design-1`). Only the operator can change these rows. Record other adjustments in §9 or in the owning plan.
 
 | ID | Agreed | Where |
 |---|---|---|
@@ -95,11 +95,11 @@ Proposed to the operator; not yet approved. Only the operator can change these r
 | A2 | Keep the animated night, location-based sound and three optional rotatable merchandise close-ups. | §1 |
 | A3 | Use a self-contained TypeScript browser app with Three.js/WebGL2 and Web Audio for desktop and Android touch. | §§2–3 |
 | A4 | Convert the set offline. One player pose drives the view, interactions and sound. | §§3–4 |
-| A5 | Stay in the public aisle. No interiors, shopping, missions, accounts, public hosting or paid services. | §1 |
+| A5 | Stay in the public aisle. No interiors, shopping, missions, accounts, other hosting or paid services. | §1 |
 | A6 | Test desktop and emulated phone and tablet here. Physical Android performance and speaker balance remain unverified. | §6 |
 | A7 | Use full mode, parallel Codex workers, independent playtesting and no standing time ceiling. | §§5–8 |
 | A8 | Claude Code sends selected design, contracts, code, tests and tooling to Anthropic’s claude-opus-5-5 for one review, confirmation if changed and one blocker-only reserve. | §6 |
-| A9 | Leave the source project untouched. Commit locally and push milestones and annotated tags to private GitHub. | §1 |
+| A9 | Leave the source project untouched. Commit locally and push milestones and annotated tags to private GitHub. Publish the playable release on the operator’s github.io. | §1 |
 
 ## 8. Task decomposition
 
@@ -126,6 +126,8 @@ T00 runs alone. T01–T05 have disjoint paths and shared fixtures. Run parallel 
 | D-03 | Choose the radio, board and VHS from stock visible at E1, W3 and E4. Detailed matching models can show their surfaces more clearly than the batched shop meshes. |
 | D-04 | Stop at the sidewalk and club threshold to keep the walk inside the finished set. Preserve space around standing customers and avoid trapping players in moving foot traffic. |
 
+| D-05 | 2026-12-16 · The operator ratified design 1 with a GitHub Pages rider. Publish only built output and credits. Prefer a deployment-only source in the private project if eligible. See [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). |
+
 ## 10. Open risks
 
 | Risk | Response |
@@ -133,4 +135,4 @@ T00 runs alone. T01–T05 have disjoint paths and shared fixtures. Run parallel 
 | Full geometry and motion exhaust mobile memory | Share mesh data, group by distance, limit transient buffers and reduce costly offscreen passes. Report actual desktop memory evidence only if measured. |
 | Flat colors lose the film’s depth | Inspect against the source with warm counter lighting, reflected signs and wet pavement, especially looking back to the street. |
 | Pointer lock denied or touch interrupted | Provide drag look, clear intent on pause or interruption and test recovery. |
-| Android file viewers may intercept local HTML | Document opening the file in a WebGL2 browser and an optional static serving route. No service configured on the host. |
+| Android file viewers may intercept local HTML | Use the approved GitHub Pages link for Android and document the local alternative. No service configured on the host. |

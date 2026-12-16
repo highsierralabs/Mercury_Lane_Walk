@@ -46,6 +46,10 @@ Orchestrator’s record of the go-codex-go build. Read the [design](../architect
 | Design | Tag | Approved | The operator's words |
 |---|---|---|---|
 
+| 1 | `mercury-lane-walk-design-1` | 2026-12-16 15:11:21 UTC, first clock after reply | “Approved and build with one rider, it should be playable on my github.io.” |
+
+The github.io rider is included in approved design 1 (A5, A9 and R7). Only the playable release and its credits are public. The source repository stays private.
+
 ## Clock
 
 - 14:51:08 · Start · 0 active min · 11% used.
@@ -57,9 +61,13 @@ Orchestrator’s record of the go-codex-go build. Read the [design](../architect
 - 15:05:35 · Design drafted · 9.2 active min · 11%.
 - 15:07:46 · All nine plans pass ownership · 11.4 active min · 11%.
 
+- 15:11:54 · Approval and GitHub Pages configuration check · 12.9 active min · 11%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
+
+Design form at 15:08:24, approval received by 15:11:21. Recorded waits of 120 and 40 seconds were fully idle. Deducted 160 seconds. Total opening and approval deduction approximately 473 seconds.
 
 ## Design changes
 
