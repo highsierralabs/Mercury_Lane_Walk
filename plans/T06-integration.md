@@ -52,11 +52,12 @@ Build into ignored output and retest the same bytes. Do not patch the emitted fi
 - [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
 - [x] 15:40 UTC · Module gate passed. Begin M1 assembly. Milestone deadline 16:10 UTC. Check-only work capped at 15 minutes and half of product time.
 - [x] 15:43 UTC · M1. Type checking and build succeeded. File URL opened offline at 1344 × 756, 412 × 850, 915 × 412 and 1180 × 820. The first mobile hint overlapped the thumb pad. Move it to the top. Check the phone again at higher pixel ratio. 60 native frame intervals sampled per layout after entry, medians 7.8–8.0 ms on the desktop GPU. This short stationary sample uses pixel ratio 1.
+- [x] 15:47 UTC · Production route, visible rotation and restored positions, actual rendered Web Audio output, simultaneous gestures and no-WebGL help passed. Recheck changes on an exported copy before review.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries
 
-None yet.
+15:45 UTC · After a swipe the prompt received pointerdown, pointerup and touchend, with no compatibility click even 380 ms later. Waiting for the compositor didn't change it. One product repair, bind deliberate touch releases directly and suppress their compatibility click. The original after-swipe repro then passed on all three touch sizes. The hint no longer covers the thumb pad.
 
 ## 10. Decision log
 

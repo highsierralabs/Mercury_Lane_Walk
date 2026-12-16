@@ -126,7 +126,23 @@ function tick(now:number) {
 
 function bind() {
   for(const [name,action] of Object.entries({enter:walk,resume:walk,close:walk,reset,pause,sound:mute,inspect})){
-    ui.button(name).addEventListener('click',action,{signal});
+    const button=ui.button(name);
+    // A second finger or a preceding swipe can suppress a compatibility
+    // click. Finish the tap on its own pointer, even with the pad held.
+    let tap:{id:number;x:number;y:number}|undefined;
+    button.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='touch'&&!tap)tap={id:e.pointerId,x:e.clientX,y:e.clientY};
+    },{signal});
+    button.addEventListener('pointercancel',e=>{if(tap?.id===e.pointerId)tap=undefined},{signal});
+    button.addEventListener('pointerup',e=>{
+      if(tap?.id!==e.pointerId)return;
+      const {x,y}=tap;
+      tap=undefined;
+      if(Math.hypot(e.clientX-x,e.clientY-y)<15&&button.contains(document.elementFromPoint(e.clientX,e.clientY)))action();
+    },{signal});
+    button.addEventListener('click',e=>{
+      if(e.pointerType!=='touch'&&!(e as MouseEvent & {sourceCapabilities?:{firesTouchEvents:boolean}}).sourceCapabilities?.firesTouchEvents)action();
+    },{signal});
   }
   ui.street.addEventListener('click',()=>{
     if(document.pointerLockElement===ui.street)inspect();
