@@ -102,6 +102,10 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 16:55:55 · All repairs green. Nine tests and the production gate passed in 41.2 s. Review-related case work within the six-minute cap. Prepare a focused confirmation · 116.9 active min · 15%.
 
+- 16:57:25 · Committed repair batch green and pushed. Confirmation began at 16:57:33 · 118.4 active min · 15%.
+- 17:00:29 · Confirmation verified. No blocker. Reserve unused · 121.5 active min · 15%.
+- 17:04:22 · T08 task and standalone offline checks passed. Demo captured · 125.3 active min · 16%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -144,8 +148,8 @@ The separate polish worker ran alone after the newcomer pass. Its production gat
 
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
 |---|---|---|---|---|---|---|---|
-
 | 1 | 16:43:07–16:49:50 UTC | b74c9f9 · architecture, contracts, product source, conversion, audio preparation, tests, fixtures, scripts and package/compiler configuration. No binaries, prior findings, plans or review history. | Claude Code, read-only discovery | claude-opus-5-5 | 6, no blockers | 5 actionable | c89c35f, 503f607, bcc92e0, 6e682f7 |
+| 2 | 16:57:33–17:00:19 UTC | 0a312d9 · six repairs, focused source, tests and adjacent interfaces. Included the acted-on findings by design. | Claude Code, read-only confirmation | claude-opus-5-5 | 6 repairs addressed | 0 product regressions confirmed, 1 check gap | T06 check only |
 
 ### Discovery triage
 
@@ -161,6 +165,16 @@ Discovery, b74c9f9, read-only Claude Code result verified, reported claude-opus-
 Additional repair in the same batch. The recovery screenshot exposed a curbside commuter moving through the camera at the turn. A sampled regression failed at 0.125 m and now clears the camera. This was outside the reviewer's findings.
 
 CLI attempt 1 succeeded, exit 0, verified true. The CLI estimated $1.924678 for this review alone. No reviewer tools ran the application.
+
+### Confirmation triage
+
+Confirmation at 0a312d9. Exit 0, verified true, sole model claude-opus-5-5. Six addressed repairs, no confirmed nearby regression or open release blocker. The reviewer saw final source and repro descriptions for those changes, without an earlier diff or binary assets. No hands-on testing by Claude. Reserve unused.
+
+I confirmed one check gap. An image comparison on its own was weak evidence of position after graphics restoration. The compatibility case now reads the position and direction submitted to WebGL on both sides of interruption. A reset vector was rejected and the production reproduction returned the same six components at y = 0.88319 m. No product change after confirmation.
+
+Limit the commuter claim to hip clearance on the sampled replays. It does not prove the anticipatory branch separately, every limb, or all loop phases. Pedestrian cycles are continuous. The large wrap applies to vehicles. Rain may contribute to a crossing difference. The paired captures show a car crossing, while individual categories still rely on inspection. The compatibility case establishes keyboard help in a simulated fine-pointer environment and gain scheduling in Chromium. Physical devices, native mouse locking, other engines, all audio encodings and arbitrary driver resets remain outside this evidence.
+
+CLI estimate for the confirmation alone was $0.7036724.
 
 ## Decisions made for the operator
 
