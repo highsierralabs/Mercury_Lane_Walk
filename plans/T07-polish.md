@@ -1,0 +1,62 @@
+---
+id: T07-polish
+title: Exclusive visual and interaction polish
+status: draft
+depends_on: [T06]
+owns: []
+reads: [architecture.md, AGENTS.md, src/contracts/**]
+updated: 2026-12-16
+---
+
+# T07 · Exclusive visual and interaction polish
+
+## 1. Purpose
+
+Resolve the most distracting issues in the actual walkthrough before review.
+
+## 2. Context and orientation
+
+Read the design and AGENTS.md. Start after the stranger’s pass. Keep the list here from first picture. The unlit trial showed flat paving, weak depth and overly bright rain. Reassess all three in production.
+
+## 3. Scope
+
+Exclusive window only. Put disposable work in `.scratch/T07/`. Report any needed shared change to T00. Follow the non-goals in §1.
+
+## 4. Interfaces
+
+No permanent path ownership except this plan. During the exclusive window tune presentation, defaults, lighting, drawing and wording in existing modules only. No changes to contracts, promises, formulas or check thresholds.
+
+## 5. Plan of work
+
+**M1.** Record the start and deadline. Gather before images at desktop and phone sizes, add newcomer findings and address the weakest state first. Inspect arrival and the first minute next.
+
+**M2.** Check deep views, controls, stops and close-ups. Record each change with evidence. Preserve before and after captures. Use the 45-minute floor and 90-minute deadline, ending early only if the list and new inspection yield nothing actionable.
+
+## 6. Validation and acceptance
+
+Run `npm run check`. Run the full gate. Compare both sizes, identify the weakest remaining state and explain any item left for judgment or another owner. Give the finished candidate to review. Record observations and gaps under §12. Follow §6 of the design for the limits of human and device checks.
+
+## 7. Idempotence and recovery
+
+Keep the initial captures and exact settings. Undo only the current trial if it worsens the view. Stop after two failed repairs to one behavior and report.
+
+## 8. Progress
+
+- [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [ ] M1 and M2 after approval and dependencies.
+
+## 9. Surprises and discoveries
+
+None yet.
+
+## 10. Decision log
+
+2026-12-16 · Work alone so each before and after comparison has a known cause.
+
+## 11. Contract change requests
+
+None.
+
+## 12. Outcomes and retrospective
+
+Pending approval and execution.
