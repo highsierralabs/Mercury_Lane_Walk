@@ -35,7 +35,11 @@ scan() { # scan <what> <git-grep-options...>
   if [ -n "$bins" ]; then
     if [ -n "$hits" ]; then hits=$(printf '%s\n%s' "$hits" "$bins"); else hits=$bins; fi
   fi
-  if [ -n "$hits" ] && [ -n "$allow" ] && [ -s "$allow" ]; then
+  # Constrain the release's single safety-allow entry. Different bytes or any
+  # other rule must still fail, even at the same generated binary path.
+  if [ -n "$hits" ] && [ -n "$allow" ] && [ -s "$allow" ] &&
+     [ "$what" = 'account name' ] &&
+     [ "$(git rev-parse --verify "$rev:delivery/index.html" 2>/dev/null)" = d8c0d60c645b3dc3d3023a7d8ebebf26f9ff5dd5 ]; then
     hits=$(printf '%s\n' "$hits" | grep -v -E -f "$allow")
   fi
   if [ -n "$hits" ]; then

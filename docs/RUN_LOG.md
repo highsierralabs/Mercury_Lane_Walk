@@ -106,6 +106,8 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 - 17:00:29 · Confirmation verified. No blocker. Reserve unused · 121.5 active min · 15%.
 - 17:04:22 · T08 task and standalone offline checks passed. Demo captured · 125.3 active min · 16%.
 
+- 17:09 UTC · A disposable binary differing by one byte at the same path still failed the account-name scan. The verified release blob passed. T08 deployment deadline restarts with the push · about 130 active min · 16%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -189,6 +191,7 @@ CLI estimate for the confirmation alone was $0.7036724.
 | Id | When | What happened | What it cost | How it stands |
 |---|---|---|---|---|
 | I-01 | 14:58:59 | The opening turn closed while the form was pending. The operator reported “no active turn to steer”. | One failed submission process and roughly five minutes idle | Reissued the same form in an active turn. All four answers arrived. Keep the design turn open. |
+| I-02 | 17:06 | The pre-push scan stopped the Pages push after the 41.3 s gate. The only match was in the Base64 scene payload. | Rechecked six assets and the uncompressed scene, then reran the gate | Documented the match in the [profile](GOVERNANCE.md#release-scan). Scoped the allow-list to the exact reviewed binary and rule. No change to the app or the remote during the rejection. |
 
 ## Resumptions
 

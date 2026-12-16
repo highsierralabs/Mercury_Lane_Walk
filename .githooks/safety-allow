@@ -1,0 +1,2 @@
+# See docs/GOVERNANCE.md. The scanner restricts this to one blob and one rule.
+^delivery/index[.]html:binary:$

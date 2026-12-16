@@ -30,6 +30,12 @@ The hooks live in `.githooks/` and are switched on once per clone:
 
 They validate only. They never stage, write or commit.
 
+### Release scan
+
+The generated HTML is stored byte for byte. In the first release the account-name rule matched a random sequence beginning at offset 19,304,337 in the Base64 text of the compressed geometry. The decoded bytes match the already tracked scene packet. The match is absent in both compressed and uncompressed binary data. The other five embedded assets also match their source digests.
+
+The single anchored entry in `.githooks/safety-allow` applies only to that binary path. The local scanner additionally requires the account-name rule and Git blob `d8c0d60c645b3dc3d3023a7d8ebebf26f9ff5dd5`. A different bundle receives the full scan. Remove the entry and its restriction when replacing the bundle.
+
 ## Additions
 
 Each change goes through the owning plan. The agreement in `architecture.md` changes only with operator approval.
