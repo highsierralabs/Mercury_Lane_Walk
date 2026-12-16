@@ -46,6 +46,8 @@ Regenerate disposable fixture output from pinned sources. Preserve the ownership
 - [x] 2026-12-16 · Reconciled task ownership and the approved GitHub Pages rider. A relative, inline build supports both delivery paths.
 - [x] 2026-12-16 · M1 and M2. Type checking, packet decoding, negative control, task and offline fixture all exercised. Gate took 2.8 s.
 
+- [x] 15:30 UTC · Prepared the build template for inline source notices and a loading state before the packet streams. T00 fixture still green. Check the populated release in T06. No interface changes.
+
 ## 9. Surprises and discoveries
 
 None yet.
