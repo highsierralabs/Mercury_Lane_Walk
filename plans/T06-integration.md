@@ -1,7 +1,7 @@
 ---
 id: T06-integration
 title: Arrival and live walkthrough
-status: in-progress
+status: done
 depends_on: [T01, T02, T03, T04, T05]
 owns: [src/app/**, tests/app/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -53,7 +53,7 @@ Build into ignored output and retest the same bytes. Do not patch the emitted fi
 - [x] 15:40 UTC · Module gate passed. Begin M1 assembly. Milestone deadline 16:10 UTC. Check-only work capped at 15 minutes and half of product time.
 - [x] 15:43 UTC · M1. Type checking and build succeeded. File URL opened offline at 1344 × 756, 412 × 850, 915 × 412 and 1180 × 820. The first mobile hint overlapped the thumb pad. Move it to the top. Check the phone again at higher pixel ratio. 60 native frame intervals sampled per layout after entry, medians 7.8–8.0 ms on the desktop GPU. This short stationary sample uses pixel ratio 1.
 - [x] 15:47 UTC · Production route, visible rotation and restored positions, actual rendered Web Audio output, simultaneous gestures and no-WebGL help passed. Recheck changes on an exported copy before review.
-- [ ] M1 and M2 after approval and dependencies.
+- [x] 2026-12-16 · 15:51 UTC · M2. 26.3 s task check. Clean production export of 1b143b9 passed the whole gate in 37.2 s. Supplied its exact HTML to the newcomer in a private separate folder. All 12 disposable faults were rejected. About eight minutes from writing scenarios through the last fault, including builds and one product repair.
 
 ## 9. Surprises and discoveries
 
@@ -71,4 +71,27 @@ None.
 
 ## 12. Outcomes and retrospective
 
-Pending approval and execution.
+Production file at this milestone was 24,256,223 bytes, SHA-256 7f429ca0a7adb59f4e9bf5f0a9c4a703c6fd781114085b151afacfc63d913caf. The exported build and separate playtest copy matched. Inspected the gateway, live walk, reverse, cook, close club, shutters, pause and all three viewer captures. Rain, a passing shopper, steam and wok movement, traffic, a changing moth display and neon reflections were visible. The gate lettering reads in reverse on its back. See T07. No physical phone or speaker checks.
+
+At desktop size Playwright used keys, drag and buttons, watching served pixels, the view transform reaching WebGL and audio samples from the path to the destination. Visited all counters, checked distinct front/back pictures and restoration after each, reached y = 63.35, returned to the street, blurred mid-key, resumed, reset and checked mouse look. At 412 × 850, 1180 × 820 and 915 × 412 with device scale factor 2, emulated simultaneous touch move/look and cancellation, checked a prompt clear of the pad, rotated the radio, closed and moved again. Graphics disabled showed the guidance. The deterministic route advances frame timestamps at 100 ms or shorter increments. The separate native-rate sample above is the timing evidence.
+
+### Disposable faults
+
+Each variant was based on a clean Git export outside this project. Changed one file at a time. Invoked the entire gate. It stops at the first failed stage. For the four caught before packaging, also built the affected app to ensure the change compiled. No planted faults in the release tree. These are sensitivity checks, not proof of every animation or a substitute for looking at the walk.
+
+| Path | Deliberate fault | Expected check and observed rejection | Limit |
+|---|---|---|---|
+| R3 visible lighting | Black final shader | Gateway brightness failed | Color quality inspected separately |
+| R3 live scene | Present a fixed frame and pose | Parked-view pixel change failed | Individual motion categories inspected |
+| R1 first person | Render only the entrance during travel | Camera stayed at −1.12 instead of 7 | Sampled route |
+| R2 touch | Ignore held pad axes | Two-finger travel assertion failed | Emulated contacts |
+| R2 boundary | Move door limit outside club | Movement reached 69.41 instead of 63.35 | Simplified obstacles |
+| R4 final mix | Zero master level | Sampled output failed while source channels played | No listening judgment |
+| R5 merchandise | Hide object on viewer stage | No pixel change in rotated radio | Recognition requires inspection |
+| R5 turning | Ignore exhibit drag | Isolated front/back comparison failed | Does not judge sensitivity |
+| R6 pause | Hide Resume in CSS | Click timed out on invisible control | Desktop branch first |
+| R6 failure | Remove WebGL 2 from guidance | Disabled graphics text assertion failed | Does not fix graphics settings |
+| R7 delivery | Mislabel inline packet | App built but entry never became visible | No hosted network fault simulated |
+| R6 pointer exit | Drop loss notification | Lock lifecycle expected one loss, observed zero | Controlled DOM events only |
+
+Together with the isolated cases this is one parameterized walk with desktop and touch device variants, one disabled-graphics case, the isolated mixer, exhibit and lock checks, underlying pure logic and the transport smoke. The same walk runs at release. No requirement exceeds three user cases before device multiplication.
