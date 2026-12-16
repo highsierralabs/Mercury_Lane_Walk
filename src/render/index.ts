@@ -46,7 +46,7 @@ export const createStreet:CreateStreet=(canvas,data,touch)=>{
       size.set(Math.max(1,Math.round(w*ratio)),Math.max(1,Math.round(h*ratio)));
       gl.setSize(size.x,size.y,false);pass.resize(size.x,size.y);
       camera.aspect=w/h;
-      camera.fov=w/h<1?78:68;camera.updateProjectionMatrix();
+      camera.fov=w/h<1?88:68;camera.updateProjectionMatrix();
     },
     draw(p,seconds){
       time.value=seconds;transforms.set(seconds,p);

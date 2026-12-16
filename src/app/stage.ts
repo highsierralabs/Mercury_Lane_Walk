@@ -8,6 +8,7 @@ export function createStage(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const scene=new Scene();
   let gl:WebGLRenderer|undefined;
   let piece:Exhibit|undefined;
+  let frameAspect=1;
   let hand:{id:number;x:number;y:number}|undefined;
 
   function lamp(color:number, power:number, x:number,y:number,z:number) {
@@ -48,7 +49,7 @@ export function createStage(canvas:HTMLCanvasElement, signal:AbortSignal) {
     const ratio=Math.min(devicePixelRatio,1.75,1200/Math.max(w,h));
     gl.setSize(Math.round(w*ratio),Math.round(h*ratio),false);
     camera.aspect=w/h;
-    camera.fov=360/Math.PI*Math.atan(Math.tan(16*Math.PI/180)/Math.min(1,w/h));
+    camera.fov=360/Math.PI*Math.atan(Math.tan(16*Math.PI/180)/Math.min(1,camera.aspect/frameAspect));
     camera.updateProjectionMatrix();
   }
   function close(){
@@ -61,6 +62,9 @@ export function createStage(canvas:HTMLCanvasElement, signal:AbortSignal) {
     open(item:Item) {
       gl??=new WebGLRenderer({canvas,alpha:true,antialias:true});
       piece=createExhibit(item);
+      // The tall receiver turns about its stem. In portrait it can use
+      // more height without losing the antenna or the corners on a turn.
+      frameAspect=item.id==='radio'?.68:1;
       scene.add(piece.object);
       resize();
     },

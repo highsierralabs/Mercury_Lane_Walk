@@ -5,11 +5,11 @@ import { tape } from './tape';
 import { Workbench } from './workbench';
 
 export const items: Item[] = [
-  { id: 'radio', name: 'Pocket radio', shop: 'Shortwave', code: 'E1',
+  { id: 'radio', name: 'Pocket radio', shop: 'Shortwave', code: 'A 02',
     detail: 'The dial is still set to 94.0 FM.', position: [3.6, 7, 1.19] },
-  { id: 'board', name: 'Logic board', shop: 'Patch Bay', code: 'W3',
+  { id: 'board', name: 'Logic board', shop: 'Patch Bay', code: 'B 07',
     detail: 'A PB–08 with a fresh test sticker on the back.', position: [-3.6, 23, 1.14] },
-  { id: 'tape', name: 'UMBRA · VHS', shop: 'Last Rewind', code: 'E4',
+  { id: 'tape', name: 'UMBRA · VHS', shop: 'Last Rewind', code: 'V 09',
     detail: 'Rental V 09. Somebody forgot to rewind it.', position: [3.6, 32, 1.1] }
 ];
 

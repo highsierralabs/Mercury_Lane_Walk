@@ -3,13 +3,13 @@ import { loadMarket, loadSounds } from '../contracts/packet';
 import { createStreet } from '../render';
 import { createController } from '../movement';
 import { createSound } from '../sound';
-import { nearby } from '../inspection';
+import { items, nearby } from '../inspection';
 import { mount } from './hud';
 import { createStage } from './stage';
 
 const root=document.getElementById('app')!;
 const touch=navigator.maxTouchPoints>0 || matchMedia('(pointer: coarse)').matches;
-const ui=mount(root,touch);
+const ui=mount(root,touch,items);
 const events=new AbortController();
 const {signal}=events;
 const stage=createStage(ui.object,signal);
@@ -38,8 +38,8 @@ function arrival():Pose {
   const aspect=root.clientWidth/Math.max(1,root.clientHeight);
   const drift=.08*Math.sin(seconds*.28);
   if(aspect>=1)return {x:drift,y:-8.45,z:4.43,yaw:0,pitch:-.128};
-  const distance=Math.max(9.25,5.54/Math.max(.36,aspect));
-  return {x:drift,y:-distance,z:5.15,yaw:0,pitch:-.167};
+  const distance=Math.max(8,4.62/Math.max(.36,aspect));
+  return {x:drift,y:-distance,z:5.15,yaw:0,pitch:-.195};
 }
 function resize() {
   if(signal.aborted)return;
@@ -71,7 +71,7 @@ function walk() {
   });
   if(firstWalk){
     firstWalk=false;
-    hint(touch?'Swipe to look around':'Drag to look · Walk up to a stall',4);
+    hint(touch?'Step closer to tap Inspect':'Drag to look · Step closer to inspect',4);
   }
 }
 function hint(label:string,duration:number){
@@ -112,7 +112,7 @@ function tick(now:number) {
       control.step(dt);
       audio.update(control.pose);
       const item=nearby(control.pose);
-      ui.suggest(item);
+      ui.suggest(item,control.pose);
       ui.hint.hidden=!!item || seconds>=hintUntil;
     }
     if(mode==='arrival'||mode==='walk'||dirty){
@@ -168,7 +168,7 @@ function bind() {
   },{signal});
   document.addEventListener('pointerlockchange',()=>{
     if(document.pointerLockElement===ui.street&&ui.hint.textContent?.startsWith('Drag'))
-      ui.hint.textContent='Move the mouse to look · Walk up to a stall';
+      ui.hint.textContent='Move the mouse to look · Step closer to inspect';
   },{signal});
   window.addEventListener('blur',pause,{signal});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal});

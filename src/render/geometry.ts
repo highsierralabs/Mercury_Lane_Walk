@@ -1,5 +1,6 @@
 import * as T from 'three';
-import type {SceneData,DecodedPart} from '../contracts';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import type {SceneData,DecodedPart,Surface} from '../contracts';
 
 function table(data:Float32Array,width:number) {
   const t=new T.DataTexture(data,width,data.length/(width*4),T.RGBAFormat,T.FloatType);
@@ -53,11 +54,23 @@ export function motion(data:SceneData){
   return {texture,set,rows,feet,vehicles};
 }
 
+// The two faces of the entrance share a dark backplate. Leave the fine
+// raster just visible behind the lettering when it shrinks on a phone.
+function opacity(s:Surface){
+  // Tiny water beads share a batch with the umbrella fabric. Let the fabric
+  // write depth so distant rain doesn't shine through the underside.
+  if(s.name==='Cast | beads')return 1;
+  return s.name==='FX | petrol glass'?1:s.name==='FX | raster'?.24:s.alpha;
+}
+function gateFace(part:DecodedPart){
+  return part.group==='FX | Mercury gate' && /^FX \| (?:[A-Z]|precinct|eyebrow|arrivals)(?:\.\d+)?$/.test(part.name);
+}
 export function palette(data:SceneData){
   const surfaces=new Float32Array(data.surfaces.length*8);
   data.surfaces.forEach((s,i)=>{
     const wet=/City \| (basalt|tar|Thermoplastic|Highway amber)/i.test(s.name);
-    surfaces.set([...s.rgb,s.emission,wet?-1:s.roughness,s.metallic,s.pixel,s.alpha],8*i);
+    const grain=s.name==='City | Umbra | violet chrome'?-1:s.pixel;
+    surfaces.set([...s.rgb,s.emission,wet?-1:s.roughness,s.metallic,grain,opacity(s)],8*i);
   });
   return table(surfaces,2);
 }
@@ -71,11 +84,12 @@ function chunk(parts:DecodedPart[]){
   let n=0,j=0;
   for(const part of parts){
     const {xyz,step,min,indices:ix,materials:ids}=part;
-    const flame=part.name.includes('Dancing flame tips');
+    const flag=part.name.includes('Dancing flame tips')?4096:gateFace(part)?8192:0;
+    const canopy=part.name.endsWith(' / rain canopy');
     // Most vertices are used with just one material; a rare seam needs a duplicate.
     const lookup=new Int32Array(part.vertices).fill(-1);
     for(let k=0;k<ix.length;k++){
-      const id=ids[(k/3)|0], src=ix[k]; let dst=lookup[src];
+      const id=ids[(k/3)|0]+flag, src=ix[k]; let dst=lookup[src];
       if(dst<0||attr[2*dst]!==id){
         if(3*n>=pos.length){
           const p=new Float32Array(pos.length+3*Math.max(256,estimate>>3));
@@ -84,7 +98,10 @@ function chunk(parts:DecodedPart[]){
         }
         dst=lookup[src]=n++;
         for(let axis=0;axis<3;axis++)pos[3*dst+axis]=min[axis]+step[axis]*xyz[3*src+axis];
-        attr[2*dst]=id+(flame?4096:0);attr[2*dst+1]=part.track+1;
+        // Extend only the clear shaft between the handle and canopy. The
+        // grip stays in the hand while the lit rim clears a visitor's eyes.
+        if(canopy && pos[3*dst+2]>.25)pos[3*dst+2]+=.15;
+        attr[2*dst]=id;attr[2*dst+1]=part.track+1;
       }
       indices[j++]=dst;
     }
@@ -96,10 +113,50 @@ function chunk(parts:DecodedPart[]){
   return g;
 }
 
+/** Small static details in the existing scene palette. */
+function trim(data:SceneData){
+  const parts:T.BufferGeometry[]=[];
+  function paint(g:T.BufferGeometry,id:number){
+    const labels=new Uint16Array(2*g.getAttribute('position').count);
+    for(let i=0;i<labels.length;i+=2)labels[i]=id;
+    g.setAttribute('labels',new T.BufferAttribute(labels,2));
+    parts.push(g);
+  }
+  // A recessed rubber separator between the two shells above the Last
+  // Rewind deck. Their raised spindle caps left a slit of daylight.
+  const shelf=data.parts.find(p=>p.name==='Retail | E4 / rubber');
+  if(shelf)paint(new T.BoxGeometry(.212,.39,.04).translate(3.742,29.842,1.682),shelf.materials[0]);
+
+  // The drain looks passable from the club, but two customers are too
+  // close together. A small double-sided stanchion marks that closed gap.
+  const diner=data.obstacles.find(p=>p.name==='Cast | W7 takeout');
+  const guest=data.obstacles.find(p=>p.name==='Cast | Umbra queue 3');
+  if(diner && guest){
+    const x=(diner.x+guest.x)/2,y=(diner.y+guest.y)/2;
+    const turn=Math.atan2(guest.y-diner.y,guest.x-diner.x);
+    const set=(name:string,g:T.BufferGeometry,z:number)=>{
+      const id=data.surfaces.findIndex(s=>s.name==='City | '+name);
+      if(id>=0)paint(g.rotateZ(turn).translate(x,y,z),id);
+    };
+    const drum=(r:number,h:number)=>new T.CylinderGeometry(r,r,h,20);
+    set('iron',new T.CylinderGeometry(.109,.146,.076,16).rotateX(Math.PI/2),.038);
+    set('silver',drum(.095,.033).rotateX(Math.PI/2),.084);
+    set('steel',drum(.029,1.35).rotateX(Math.PI/2),.77);
+    set('brass',drum(.043,.057).rotateX(Math.PI/2),1.384);
+    set('Umbra | lilac',drum(.044,.014).rotateX(Math.PI/2),1.38);
+    set('silver',drum(.124,.036),1.53);
+    set('Umbra | onyx',drum(.119,.042),1.53);
+    set('Umbra | beacon',drum(.108,.045),1.53);
+    set('Umbra | onyx',drum(.095,.048),1.53);
+    set('Umbra | lilac',new T.BoxGeometry(.14,.051,.025),1.53);
+  }
+  return parts.length?mergeGeometries(parts):null;
+}
+
 export function geometry(data:SceneData,scene:T.Scene,solid:T.Material,glass:T.Material){
   type Bucket={parts:DecodedPart[];alpha:boolean;moving:boolean;floor:boolean;detail:boolean};
   const batches=new Map<string,Bucket>();
-  const clear=data.surfaces.map(s=>s.alpha<.96);
+  const clear=data.surfaces.map(s=>opacity(s)<.96);
   for(const part of data.parts){
     const {min,step}=part;
     const moving=part.track>=0;
@@ -114,6 +171,20 @@ export function geometry(data:SceneData,scene:T.Scene,solid:T.Material,glass:T.M
     batch.parts.push(part);
   }
   const entries:{mesh:T.Mesh;bound:T.Sphere;floor:boolean;detail:boolean}[]=[];
+  function fixed(g:T.BufferGeometry,detail:boolean){
+    g.computeBoundingSphere();
+    const mesh=new T.Mesh(g,solid);
+    scene.add(mesh);
+    entries.push({mesh,bound:g.boundingSphere!,floor:false,detail});
+  }
+  const accessories=trim(data);
+  if(accessories)fixed(accessories,true);
+  const inward=data.parts.filter(gateFace);
+  if(inward.length){
+    // Turn the actual entrance tubes around the gate's centre line for a
+    // readable return face. The original front and the moth stay in place.
+    fixed(chunk(inward).rotateZ(Math.PI).translate(0,2.4,0),false);
+  }
   for(const {parts,moving,alpha,floor,detail} of batches.values()){
     const mesh=new T.Mesh(chunk(parts),alpha?glass:solid);
     mesh.name=parts[0].group;

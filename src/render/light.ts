@@ -5,6 +5,10 @@ import type {SceneData} from '../contracts';
  * lets us shade a counter at its own lamps without a 160-light material. */
 export function lights(data:SceneData){
   const fixed=data.lights.filter(l=>!/Motor \d/.test(l.name));
+  // Soft reflected light from the club frontage reaches faces in the line.
+  if(fixed.some(l=>l.name==='City | Umbra | entry')){
+    fixed.push({name:'Queue bounce',position:[0,59.6,2.15],rgb:[.94,.59,.85],energy:31,size:2.45});
+  }
   const grid=new Float32Array(8*3*4*10*44*4);
   for(let layer=0;layer<4;layer++)for(let y=0;y<44;y++)for(let x=0;x<10;x++){
     const wx=x*2-9,wy=y*2-15,wz=[1.35,4.5,8.8,17][layer];
@@ -35,7 +39,7 @@ export function shadeMap(data:SceneData){
     for(const d of data.obstacles){
       if(Math.abs(y-d.y)>1.8)continue;
       const r=(x-d.x)**2+(y-d.y)**2;
-      shade*=1-.87*Math.exp(-r/(d.radius+.18)**2);
+      shade*=1-.92*Math.exp(-r/(d.radius+.225)**2);
     }
     if(y>3)shade*=1-.8*Math.max(0,Math.min(1,(Math.abs(x)-2.38)*1.22));
     pixels[i]=Math.round(255*shade);
@@ -57,11 +61,14 @@ void main(){
   world=vec3(dot(texelFetch(transforms,ivec2(0,id.y),0),p),
              dot(texelFetch(transforms,ivec2(1,id.y),0),p),
              dot(texelFetch(transforms,ivec2(2,id.y),0),p));
-  if(id.x>=4096){
+  bool gate=id.x>=8192;
+  if(gate)id.x-=8192;
+  else if(id.x>=4096){
     id.x-=4096;
     world.z+=max(world.z-1.035,0.)*.29*sin(time*15.+world.x*27.+world.y*42.);
   }
   ink=texelFetch(surfaces,ivec2(0,id.x),0);
+  if(gate)ink.a*=.54;
   finish=texelFetch(surfaces,ivec2(1,id.x),0);
   gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
 }`;
@@ -91,7 +98,8 @@ ${noise}
 void main(){
   vec3 p=world;
   if(mirror && p.z<-.12)discard;
-  vec3 normal=cross(dFdx(p),dFdy(p));
+  vec3 dx=dFdx(p),dy=dFdy(p);
+  vec3 normal=cross(dx,dy);
   vec3 N=normal*inversesqrt(max(dot(normal,normal),1.e-20));
   vec3 ray=cameraPosition-p;
   float dist=length(ray);
@@ -130,6 +138,22 @@ void main(){
   }
   float edge=pow(1.-clamp(nv,0.,1.),3.);
   vec3 color=base*light+shine+(.024+.12*metal)*edge*min(gleam+vec3(.09,.14,.25),vec3(2.8));
+  // At arm's length the violet shutter fills the view. The stamped slots
+  // follow its 110 mm slat spacing, with a brushed lip and a shaded recess.
+  if(grain<0. && dist<1.8){
+    float near=1.-smoothstep(.55,1.8,dist);
+    float z=mod(p.z+.010,.110)-.055;
+    float brushed=field(vec2(p.x*32.,(p.z+p.y)*510.));
+    float value=(.79+.32*brushed)*(1.-.77*smoothstep(63.50,63.71,p.y));
+    if(abs(N.y)>.85){
+      float x=abs(mod(p.x+.018,.036)-.018);
+      float slot=length(vec2(max(0.,x-.009),abs(z)-.008));
+      value*=.14+.86*smoothstep(.0024,.0037,slot);
+      value+=.39*(1.-smoothstep(0.,.0016,abs(slot-.004)));
+      value+=.8*smoothstep(.026,.029,abs(z));
+    }
+    color*=mix(1.,value,near);
+  }
   if(ink.w>.0){
     float pulse=p.y>61.?1.+.10*sin(time*10.):1.;
     color+=base*ink.w*pulse;
@@ -138,9 +162,15 @@ void main(){
     vec2 q=p.xy;
     float broad=field(q*1.52)+.35*field(q*4.7);
     float pool=smoothstep(.48,.84,broad);
-    float rip=field(q*vec2(10.,26.)+vec2(.1,-.19)*time);
-    float grit=field(q*vec2(42.,88.));
-    vec2 dither=vec2(field(q*19.21),.55*rip+.45*grit)-.5;
+    // Fade subpixel grit before it turns the receding neon into speckles.
+    // Keep the broad puddle shapes and a softer ripple down the aisle.
+    vec2 footprint=abs(dx.xy)+abs(dy.xy);
+    float span=max(footprint.x,footprint.y);
+    float ripple=1.-smoothstep(.017,.08,span);
+    float fine=1.-smoothstep(.004,.026,span);
+    float rip=mix(.5,field(q*vec2(10.,26.)+vec2(.1,-.19)*time),.3+.7*ripple);
+    float grit=mix(.5,field(q*vec2(42.,88.)),fine);
+    vec2 dither=vec2((field(q*19.21)-.5)*(.3+.7*ripple),.55*rip+.45*grit-.5);
     vec2 coord=gl_FragCoord.xy/resolution;
     coord.y=1.-coord.y;
     coord+=dither*vec2(.019,.12)*mix(1.,.28,pool);
@@ -170,6 +200,9 @@ void main(){
       }
     }
     color*=ao;
+  }else if(!mirror && p.y>0. && p.z<.038 && N.z>.6 && ink.w==0.){
+    // Carry the same soft contact shadow across the metal drain grates.
+    color*=texture2D(contact,vec2((p.x+8.)/16.,(p.y+12.)/80.)).r;
   }
   float haze=1.-exp(-pow(dist*.021,1.55));
   vec3 fog=mix(vec3(.049,.068,.155),vec3(.016,.043,.096),smoothstep(2.,22.,world.z));
