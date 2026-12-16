@@ -1,7 +1,7 @@
 ---
 id: T03-movement
 title: Walk, look and collide
-status: draft
+status: ready
 depends_on: [T00]
 owns: [src/movement/**, tests/movement/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -43,6 +43,7 @@ Replay from the entrance with cleared input. Reset isolated browser profiles bet
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries

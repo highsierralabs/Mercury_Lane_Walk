@@ -8,7 +8,7 @@ Use PowerShell from the app root. Inspect `git status -sb` before work. This is 
 
 [O] Ran `npm install --offline --ignore-scripts --no-audit --no-fund` with a warm cache and `npm ls --depth=0`. For a fresh clone use the lockfile. Run `node scripts/plans-check.mjs --unowned` from the root. The checker counts tracked and unignored untracked paths.
 
-[I] T00 creates `npm run build` for portable output, `npm run check` for the whole gate, `npm run task -- T03` for one plan, `npm test` for logic, and `npm run verify:release` for the final package. Use the isolated T00 fixture while features are in progress. The orchestrator verifies these commands and updates this guide before handoff. Never run the shared gate or package while a sibling is writing.
+[O] `npm run build -- --fixture` builds the transport fixture. `npm run check` checks the tree. `npm run task -- T00` checks foundation (substitute your plan id). `npm test` runs logic. `npm run verify:release` rejects an absent package. [I] At integration `npm run build` emits dist/index.html, the gate uses tests/app/walk.mjs and waits for [data-action="enter"]:enabled, and the packaged check uses tests/app/release.mjs. Read src/contracts/README.md for exact entry points. Never run the shared gate or package while a sibling is writing.
 
 ## Stack
 

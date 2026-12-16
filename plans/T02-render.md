@@ -1,7 +1,7 @@
 ---
 id: T02-render
 title: Street lighting and rendering
-status: draft
+status: ready
 depends_on: [T00]
 owns: [src/render/**, tests/render/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -43,6 +43,7 @@ Rebuild from source and a validated packet. Revert a failed visual experiment wi
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries

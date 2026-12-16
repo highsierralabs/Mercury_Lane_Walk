@@ -1,7 +1,7 @@
 ---
 id: T01-conversion
 title: Market geometry and motion
-status: draft
+status: ready
 depends_on: [T00]
 owns: [conversion/**, assets/market/**, tests/conversion/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -43,6 +43,7 @@ Use a new background process and regenerate into scratch first. Only replace the
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries

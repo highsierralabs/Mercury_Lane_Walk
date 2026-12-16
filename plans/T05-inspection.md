@@ -1,7 +1,7 @@
 ---
 id: T05-inspection
 title: Merchandise close-ups
-status: draft
+status: ready
 depends_on: [T00]
 owns: [src/inspection/**, tests/inspection/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -43,6 +43,7 @@ Dispose previous objects and replay the opening from a clean fixture. No stored 
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries

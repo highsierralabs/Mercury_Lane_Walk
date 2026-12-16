@@ -1,7 +1,7 @@
 ---
 id: T04-sound
 title: Five-source market sound
-status: draft
+status: ready
 depends_on: [T00]
 owns: [src/sound/**, audio/**, assets/sound/**, tests/sound/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -43,6 +43,7 @@ Regenerate derived audio from the verified recordings into scratch. Keep the las
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries
