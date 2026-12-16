@@ -95,6 +95,8 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 16:01:55 · Newcomer pass finished. T07 reconciled. Start the exclusive polish window, with a 45-minute floor and a 90-minute deadline subject to the exhaustion rule · 62.9 active min · 14%.
 
+- 16:40:55 · T07 floor 16:47:35 and deadline 17:32:35. Worker started at 16:02:35 and exhausted the list by 16:40:34 after 37 min 59 s. I checked selected phone and desktop before and after views, including the reported weakest short-screen radio reverse. The decorative microprint is small with the entire antenna in frame. No remaining actionable items. Accepted under the exhaustion rule · 101.9 active min · 15%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -129,6 +131,10 @@ A fresh Codex worker with an isolated byte-identical production copy of 1b143b9,
 
 T07 takes the findings. Weakest was discovery from a phone on the centre line. Two unexplained tag schemes, a partly floating tape, a close umbrella, small radio print, a mirrored sign and a narrow-looking gap near Fin & Fire were also reported. Walking down the centre worked. I inspected the images and verified the public stall tags against the supplied shop table.
 
+### Exclusive polish
+
+The separate polish worker ran alone after the newcomer pass. Its production gate took 37.7 s. I reran the T07 task in 26.3 s on the final code. The regenerated standalone file measured 24,262,129 bytes. Details and remaining visual limitations are in [T07](../plans/T07-polish.md). The pre-review availability check found Claude Code 2.1.348 signed in, with the same pinned model in local instructions.
+
 ## Reviews
 
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
@@ -139,6 +145,7 @@ T07 takes the findings. Weakest was discovery from a phone on the centre line. T
 | Date | Decision | Where it is recorded |
 |---|---|---|
 | 2026-12-16 | Keep the completed Mercury Lane film project at 8eb2d74 read-only. Adapt its supplied set and sound in a separate app. | Kickoff and design |
+| 2026-12-16 | Use gentle proximity hints, face the gate lettering both ways and mark the existing narrow gap with a lit queue post. Keep the original customer positions, collision, and a full view of the radio in short landscape. | T07 |
 | 2026-12-16 | Use the neon moth gateway as the opening title. Match the three shop items with new models that can be examined from all sides. Keep pedestrian avoidance soft and block stationary figures. | T01–T06 |
 
 ## Incidents
