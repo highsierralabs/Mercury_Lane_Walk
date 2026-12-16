@@ -97,6 +97,11 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 16:40:55 · T07 floor 16:47:35 and deadline 17:32:35. Worker started at 16:02:35 and exhausted the list by 16:40:34 after 37 min 59 s. I checked selected phone and desktop before and after views, including the reported weakest short-screen radio reverse. The decorative microprint is small with the entire antenna in frame. No remaining actionable items. Accepted under the exhaustion rule · 101.9 active min · 15%.
 
+- 16:43:07 · Dispatched discovery on b74c9f9 after a 38.6 s committed gate and push · 104.1 active min · 15%.
+- 16:50:25 · Verified discovery output dated 16:49:50. Six observations, none flagged as blocking. Reproduce and triage, check-only work limited to six further minutes with an initial deadline of 16:57 UTC · 111.4 active min · 15%.
+
+- 16:55:55 · All repairs green. Nine tests and the production gate passed in 41.2 s. Review-related case work within the six-minute cap. Prepare a focused confirmation · 116.9 active min · 15%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -139,6 +144,23 @@ The separate polish worker ran alone after the newcomer pass. Its production gat
 
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
 |---|---|---|---|---|---|---|---|
+
+| 1 | 16:43:07–16:49:50 UTC | b74c9f9 · architecture, contracts, product source, conversion, audio preparation, tests, fixtures, scripts and package/compiler configuration. No binaries, prior findings, plans or review history. | Claude Code, read-only discovery | claude-opus-5-5 | 6, no blockers | 5 actionable | c89c35f, 503f607, bcc92e0, 6e682f7 |
+
+### Discovery triage
+
+Discovery, b74c9f9, read-only Claude Code result verified, reported claude-opus-5-5. No release blockers. I confirmed five actionable issues of six reported. No claim of hands-on review by Claude. It read selected source and tests, with only structural inspection of the radio and board modules.
+
+1. The opening camera moves, so an image difference there alone cannot establish motion at rest. Separate still-camera check at the return crossing now compares rendered frames and monitors the submitted view. Individual motion categories remain visual checks.
+2. Context loss reproduced the unsuitable startup advice. Pause and report interruption, retaining the pose for graphics restoration. Restored a working street and audio with WEBGL_lose_context.
+3. Confirmed hidden keyboard guide in a fine-pointer browser reporting five touch points. Select by primary pointer, with a fallback for unknown devices.
+4. Confirmed silence when the AudioParam method is absent. The alternate gain scheduling branch restored audible PCM and mute. No claim about a specific Firefox release.
+5. A real MP3-only copy failed while the build would use the MP3s. The shared selector fixed this test. Current Ogg assets unchanged.
+6. No false verification claim found. scripts/links.mjs accurately reports local paths only. Read and verify the instructions, media and credits separately during release.
+
+Additional repair in the same batch. The recovery screenshot exposed a curbside commuter moving through the camera at the turn. A sampled regression failed at 0.125 m and now clears the camera. This was outside the reviewer's findings.
+
+CLI attempt 1 succeeded, exit 0, verified true. The CLI estimated $1.924678 for this review alone. No reviewer tools ran the application.
 
 ## Decisions made for the operator
 
