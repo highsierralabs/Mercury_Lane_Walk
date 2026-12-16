@@ -9,7 +9,7 @@ Orchestrator’s record of the go-codex-go build. Read the [design](../architect
 | Started | 2026-12-16 14:51:08 UTC |
 | Mode | Operator selected full. Converting an animated film set for interactive desktop and touch use needs separate graphics, controls and audio work. |
 | Main session model | gpt-6.3-astra from current-session build accounting. Effort not reported. |
-| Subagent models | Four workers on conversion, movement, sound and inspection with inherited session settings. Check reported models in final accounting. |
+| Subagent models | Six gpt-6.3-astra workers on conversion, movement, sound, inspection, independent playtesting and polish, verified in the linked session records. |
 | Review count | Claude Code probe succeeded, exit 0, verified true, sole reported model claude-opus-5-5, reply “ok”. Discovery, confirmation if changed and one blocker-only reserve. Probe consumed no round. |
 | Ceiling | No standing ceiling or named money limit. No purchases. |
 | Usage at start | 11% used in Codex’s 10,080-minute window, resetting 2026-12-21 23:36:18 UTC. Account tool and current-session record agree. |
@@ -47,7 +47,7 @@ Orchestrator’s record of the go-codex-go build. Read the [design](../architect
 |---|---|---|---|
 | 1 | `mercury-lane-walk-design-1` | 2026-12-16 15:11:21 UTC, first clock after reply | “Approved and build with one rider, it should be playable on my github.io.” |
 
-The github.io rider is included in approved design 1 (A5, A9 and R7). Only the playable release and its credits are public. The source repository stays private.
+The github.io rider is included in approved design 1 (A5, A9 and R7). At that point the agreement covered public hosting of the playable release and credits with private source. DC-01 below supersedes the private-source choice.
 
 ## Clock
 
@@ -108,6 +108,11 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 17:09 UTC · A disposable binary differing by one byte at the same path still failed the account-name scan. The verified release blob passed. T08 deployment deadline restarts with the push · about 130 active min · 16%.
 
+- 17:10 UTC · Public Pages workflow completed on 2438fc6. Repository homepage linked. HTTP 200 from both Pages and the GitHub download with identical digests · about 131 active min · 16%.
+- 17:11 UTC · Live desktop round trip, three inspections, three emulated touch layouts, interrupted graphics and disabled graphics checks passed. Also inspected untimed visits on desktop, phone and tablet · about 132 active min · 16%.
+- 17:12 UTC · T08 complete and release candidate 88ea382 committed. Allow ten minutes per check for the candidate and the final committed tree · about 133 active min · 16%.
+- 17:14:05 · T08 release candidate passed and pushed. Confirmed README link on public main. Build cost cutoff · 135.1 active min · 16%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -150,6 +155,7 @@ The separate polish worker ran alone after the newcomer pass. Its production gat
 
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
 |---|---|---|---|---|---|---|---|
+| Playtest | 15:49–16:02 UTC | Separate walk at 1b143b9, no implementation notes | Independent Codex test | gpt-6.3-astra | See newcomer pass | Interaction and presentation improvements | T07 |
 | 1 | 16:43:07–16:49:50 UTC | b74c9f9 · architecture, contracts, product source, conversion, audio preparation, tests, fixtures, scripts and package/compiler configuration. No binaries, prior findings, plans or review history. | Claude Code, read-only discovery | claude-opus-5-5 | 6, no blockers | 5 actionable | c89c35f, 503f607, bcc92e0, 6e682f7 |
 | 2 | 16:57:33–17:00:19 UTC | 0a312d9 · six repairs, focused source, tests and adjacent interfaces. Included the acted-on findings by design. | Claude Code, read-only confirmation | claude-opus-5-5 | 6 repairs addressed | 0 product regressions confirmed, 1 check gap | T06 check only |
 
@@ -192,6 +198,7 @@ CLI estimate for the confirmation alone was $0.7036724.
 |---|---|---|---|---|
 | I-01 | 14:58:59 | The opening turn closed while the form was pending. The operator reported “no active turn to steer”. | One failed submission process and roughly five minutes idle | Reissued the same form in an active turn. All four answers arrived. Keep the design turn open. |
 | I-02 | 17:06 | The pre-push scan stopped the Pages push after the 41.3 s gate. The only match was in the Base64 scene payload. | Rechecked six assets and the uncompressed scene, then reran the gate | Documented the match in the [profile](GOVERNANCE.md#release-scan). Scoped the allow-list to the exact reviewed binary and rule. No change to the app or the remote during the rejection. |
+| I-03 | 17:14 | Automatic review blocked optional removal of the discarded Chromium test profiles by policy. | Ignored browser scratch files remain on disk | Left the local profiles alone. No scoped test processes remained after the candidate run. Neither the repository history nor the site contains those profiles. |
 
 ## Resumptions
 
@@ -200,4 +207,23 @@ CLI estimate for the confirmation alone was $0.7036724.
 
 ## Closeout
 
-Pending approval, production, verification and release.
+| | |
+|---|---|
+| Outcome | Complete. All nine plans are done. DC-01 changed publication, with the public source and live app both delivered. |
+| Closeout written | 2026-12-16 17:15:39 UTC. Final checks, tag and push follow this record. |
+| Active time | 136.6 minutes to this record, no standing ceiling. Deducted about 473 seconds of whole-run idle time. |
+| Review | Both regular rounds used with verified claude-opus-5-5. Five initial actionable findings, three product and two checks. The commuter issue was found independently. One further check gap closed after confirmation. No confirmed repair regression, incomplete repair or open blocker. No reserve used. |
+| Release tag | `mercury-lane-walk-v1.0.0` |
+| Candidate gate | `npm run check` passed on clean 88ea382 in 42.1 s, including nine tests and the production walk. |
+| Release checks | `npm run verify:release` passed on the same commit in 27.2 s. `node tests/app/release.mjs https://highsierralabs.github.io/Mercury_Lane_Walk/` passed on the deployed bytes. Compared both HTTP downloads with the committed file, inspected the gallery and decoded all nine media files. |
+| Usage at closeout | Codex account tool, 16% weekly used, up from 11% in the same window. Account-wide and partial through the closeout. |
+| Build cost | Through 17:14:05 UTC on 16 December 2026, 2 h 22 min 57 s elapsed and 2 h 15 min 4 s active. The Codex session records contain 817 responses and 292,358 output tokens. Total cost was unmetered. [Breakdown](BUILD.md#build-cost). Two reviewer-only estimates total about $2.63. |
+| Tools installed | Cached npm packages local to the project and disposable checks, including Playwright and pngjs for the separate playtest. Used existing Node, Chromium, Blender, FFmpeg, GitHub CLI and Claude Code. No global install or new service on the machine. |
+
+**Design drift.** `git diff mercury-lane-walk-design-1 -- architecture.md` covers DC-01, the change to R7 and A9, the related visibility checks, scope, status and decision. The operator explicitly selected public source with a linked Pages site after GitHub refused a private site. No other agreement changed. Kept eye height at 1.65 m. The initial approximate 2 m/s became 2.1 m/s. Portrait vertical view widened from 78° to 88°. The app is 24.26 MB against the 35 MB aim. The short, normal-clock desktop sample showed 8.0 ms median callback spacing locally. See the [timing table](BUILD.md#what-was-checked-and-what-was-not) for its scope.
+
+**Verification.** The live site and the offline app matched byte for byte. The live desktop walk checked the route to Umbra and back, item inspection, position, rotation, sound and interruptions. Phone and tablet gestures, stationary traffic, graphics guidance and context recovery passed. The source project remained clean at 8eb2d74. The independent playtest, image comparisons, 12 rejected faults and review triage are recorded above.
+
+**Remaining uncertainty.** No physical Android device, native pointer lock in this headless session, speaker assessment, actual OS eviction or cross-browser suite. Try the hosted walk on a phone and tablet, including backgrounding and resuming, headphones and a long walk. Fine print remains small in short windows. Moving people are scenery and the regression samples only some hip positions. See [known limits](BUILD.md#known-limits).
+
+**Operator decisions.** No delivery decision is outstanding. Project licensing and an optional workspace index entry remain with the operator. The existing third-party notices ship in the HTML.

@@ -10,7 +10,7 @@ task branches are pushed.
 | Setting | Value |
 |---|---|
 | Branch cycle | Direct commits on `main` |
-| Who commits, and when | The operator requested a go-codex-go build. Only the orchestrator commits each finished unit through the first release tag `mercury-lane-walk-v1.0.0`, including during parallel work. After release, commit only on operator request. |
+| Who commits, and when | Commit only on explicit operator request after the first release. The standing go-codex-go request covers the orchestrator’s commits through the annotated `mercury-lane-walk-v1.0.0` tag. |
 | Commit unit | One finished plan milestone, task or run record |
 | Id scheme | Start the subject with a task or milestone (`T05: ` or `T05 M2: `) or `RUN: ` for the run files listed in `plans/README.md`. The hook checks the prefix. |
 | Attribution | Off |
