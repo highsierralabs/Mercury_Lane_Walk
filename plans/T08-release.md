@@ -34,7 +34,7 @@ Use the signed-off output of the build and the release check in scripts. Credits
 
 ## 6. Validation and acceptance
 
-Run `npm run task -- T08` and require exit 0. Run the gate and npm run verify:release on the candidate. Verify the private source origin and original source status. Publish only the finished app and notices on the operator’s github.io, then check the delivered bytes, entry, walking and touch controls. The orchestrator handles closeout, final checks, annotated tag and push. Record observations and gaps under §12. Follow §6 of the design for the limits of human and device checks.
+Run `npm run task -- T08` and require exit 0. Run the gate and npm run verify:release on the candidate. Verify the public source origin and repository homepage link and original source status. Publish only the finished app and notices on the operator’s github.io, then check the delivered bytes, entry, walking and touch controls. The orchestrator handles closeout, final checks, annotated tag and push. Record observations and gaps under §12. Follow §6 of the design for the limits of human and device checks.
 
 ## 7. Idempotence and recovery
 
@@ -43,6 +43,7 @@ Rebuild the package from the reviewed product. Reject stale or different bytes. 
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [x] DC-01 · Operator authorized public source and a linked GitHub Pages release on the same repository.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries

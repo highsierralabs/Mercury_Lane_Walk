@@ -17,8 +17,8 @@ task branches are pushed.
 | Tag scheme | Annotated, immutable `mercury-lane-walk-design-<n>` and `mercury-lane-walk-vX.Y.Z` |
 | Line endings | LF-normalized (`* text=auto eol=lf`) |
 | Gate command | `npm run check` includes `node scripts/plans-check.mjs --unowned`. Until foundation, run only the ownership command. |
-| Who pushes, and when | Only the orchestrator, to the verified private origin after approval at gated milestones and release. The operator approved the finished app and credits on GitHub Pages. Any further publication requires a separate decision. |
-| A push publishes | Treat as yes for scanning. The source repository stays private. |
+| Who pushes, and when | Only the orchestrator, to the verified origin after approval at gated milestones and release. The operator approved the finished app and credits on GitHub Pages. Any further publication requires a separate decision. |
+| A push publishes | Treat as yes for scanning. DC-01 authorizes public source on GitHub and a link to its Pages site. |
 | Gate-then-amend | Off |
 | Parallel work | Shared tree. Every plan owns disjoint paths. The orchestrator holds RUN. |
 

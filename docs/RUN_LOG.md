@@ -63,6 +63,10 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 15:11:54 · Approval and GitHub Pages configuration check · 12.9 active min · 11%.
 
+- 15:12:46 · Design tag and main pushed privately. Pages returned HTTP 422 · 13.8 active min · 11%.
+
+- 15:14:20 · DC-01 answered during contract work · 15.3 active min · 11%. No idle deduction.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -73,6 +77,18 @@ Design form at 15:08:24, approval received by 15:11:21. Recorded waits of 120 an
 
 | Id | Raised | Agreed item | What | State | Design tag after |
 |---|---|---|---|---|---|
+
+| DC-01 | 15:12:46 | A9, R7 | GitHub Pages publishing source | Approved | `mercury-lane-walk-design-2` |
+
+### DC-01 · GitHub Pages
+
+The approved project is private. The GitHub Pages creation API rejected workflow hosting with HTTP 422, “Your current plan does not support GitHub Pages for this repository.” The signed-in owner has admin rights. Its existing project sites are backed by public repositories. No private files have been published.
+
+Recommended option is a separate public Mercury-Lane repository containing only the built HTML and required notices. That creates a public location and leaves the full source private, with no purchase. Alternative is to keep only private GitHub and local delivery, which drops the live URL. Only T08 publication is blocked. Continue implementation and testing.
+
+**Operator answer at the 15:14:20 reading** “Make the source repo public and link the github.io from there.”
+
+Use one public source repository and its own linked Pages site. This supersedes the kickoff private choice and design 1's visibility restriction. No license for new work was chosen. The original market stays untouched.
 
 ## Reviews
 
