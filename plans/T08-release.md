@@ -1,7 +1,7 @@
 ---
 id: T08-release
 title: Portable app and showcase
-status: draft
+status: in-progress
 depends_on: [T07]
 owns: [.github/workflows/pages.yml, delivery/**, README.md, THIRD_PARTY.md, docs/BUILD.md, docs/screenshots/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -44,11 +44,14 @@ Rebuild the package from the reviewed product. Reject stale or different bytes. 
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
 - [x] DC-01 · Operator authorized public source and a linked GitHub Pages release on the same repository.
+- [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
+- [x] 17:01 UTC · Product frozen after confirmation. Package 0a312d9's reviewed product. Use a ten-minute deadline per gate, five minutes for capture work and up to fifteen minutes per Pages deployment before diagnosing. No app edits.
+- [x] 17:04 UTC · M1 package prepared with credits and a one-file Pages job. The T08 task ran in 29.9 s. A separate run of tests/app/release.mjs opening delivery/index.html directly passed the same desktop, touch, recovery, sound and disabled-graphics checks. Captured gallery and moving excerpt from the packaged file.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries
 
-None yet.
+Git’s text check flagged whitespace in the bundled library shaders. Marked only the generated delivery file as binary in .gitattributes so checkout preserves its bytes. The staged blob and direct file hash already agreed before this change.
 
 ## 10. Decision log
 
