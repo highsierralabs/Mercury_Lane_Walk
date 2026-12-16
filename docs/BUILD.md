@@ -62,4 +62,53 @@ These are browser callback intervals. Physical display cadence, sustained mobile
 
 ## Build cost
 
-Filled in at the closeout.
+The cutoff was 2026-12-16 17:14:05 UTC. Writing these figures, the final checks, tagging and pushing the release came later. The [run log](RUN_LOG.md#clock) records the working periods.
+
+| | |
+|---|---|
+| Started | 16 December 2026, 14:51:08 UTC |
+| Elapsed | 2 h 22 min 57 s |
+| Active | 2 h 15 min 4 s (about 135.1 minutes). No standing time ceiling |
+| Operator | Four opening questions together, about 313 seconds fully idle including a failed submission. Design approval with the Pages rider, 160 seconds idle. Public source approval while work continued, no deduction |
+| Codex | gpt-6.3-astra for orchestration, rendering, integration, six worker roles and release |
+| Reviewer | Claude Code 2.1.348, verified claude-opus-5-5 on discovery and confirmation. Blocker reserve unused |
+| API responses | 817 |
+| Output tokens | 292,358, including 66,641 reasoning tokens |
+| Input tokens | 1,377,345 uncached and 98,475,757 cached |
+| Cost | No run-specific dollar meter or spending ceiling. No purchases. The two Claude Code estimates were $1.924678 and $0.7036724, about $2.63 for review alone |
+| Coverage | Recorded Codex main session and six linked worker sessions, each response counted once |
+| Weekly account meter | 11% to 16% used in the same 10,080-minute window ending 21 December 2026 at 23:36:18 UTC |
+
+### Time by stage
+
+The clock times are rounded. Concurrent work counts once. The release stage includes the Pages scan, deployment and live checks.
+
+| Stage | Active minutes | Work |
+|---|---:|---|
+| Opening and design | 12.3 | Scope, stack, source trial and approval, less the idle waits |
+| Foundation | 6.6 | Contracts, build tools, visibility decision and first gate |
+| Parallel tasks | 22.0 | Set conversion, rendering, movement, sound and close-ups |
+| Integration | 9.3 | Arrival, input, packaging and the first complete walk |
+| Independent playtest | 13.4 | Separate production copy, overlapping fault checks and handoff |
+| Polish and verification | 40.5 | Exclusive pass of 37 min 59 s, then verification and handoff |
+| Reviews and repairs | 17.9 | Discovery, one repair batch, confirmation and the camera check |
+| Release through cutoff | 13.1 | Packaging, public site, guide, media, online walk and release candidate |
+
+### Recorded Codex activity by agent
+
+| Agent | Model | API responses | Uncached input | Cached input | Output | Of which reasoning | First to last response |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Main, renderer and integration | gpt-6.3-astra | 417 | 586,431 | 60,941,680 | 135,592 | 16,563 | 143 min |
+| Scene conversion | gpt-6.3-astra | 55 | 142,594 | 5,402,636 | 21,789 | 5,392 | 12 min |
+| Movement | gpt-6.3-astra | 51 | 69,186 | 2,963,504 | 29,461 | 14,189 | 15 min |
+| Sound | gpt-6.3-astra | 26 | 37,903 | 1,171,413 | 16,633 | 6,209 | 8 min |
+| Merchandise | gpt-6.3-astra | 39 | 73,665 | 2,643,503 | 25,656 | 5,645 | 13 min |
+| Independent playtest | gpt-6.3-astra | 55 | 111,024 | 4,823,042 | 7,115 | 1,053 | 13 min |
+| Polish | gpt-6.3-astra | 174 | 356,542 | 20,529,979 | 56,112 | 17,590 | 39 min |
+| **All agents** | gpt-6.3-astra | 817 | 1,377,345 | 98,475,757 | 292,358 | 66,641 |  |
+
+### Reading the figures
+
+- The time spans in the last column include tools and overlap across agents. Cached tokens form part of total input and reasoning tokens form part of output.
+- The weekly allowance covers the entire account. Other activity can change it. It does not measure money or the cost of this project.
+- The Codex counts exclude the separate Claude service, local graphics and encoding, browser work and GitHub infrastructure. The reviewer estimates exclude the model probe and do not establish a bill. No overall dollar total is available.

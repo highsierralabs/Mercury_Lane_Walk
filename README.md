@@ -71,7 +71,17 @@ Three.js draws the street from your viewpoint. Web Audio uses the same position 
 
 ## Build cost
 
-Filled in at the closeout.
+Built on 16 December 2026 with the go-codex-go skill in Codex. Figures cover the brief through the accounting cutoff at 17:14:05 UTC, before the final checks and release push.
+
+| | |
+|---|---|
+| Time | 2 h 22 min 57 s elapsed, 2 h 15 min 4 s active |
+| Operator | Four opening answers, design approval with Pages hosting, then approval to make the source public |
+| Team | gpt-6.3-astra with six workers on the same model. Two Claude Code reviews on claude-opus-5-5 |
+| Recorded Codex output | 292,358 tokens across 817 API responses |
+| Cost | Total unmetered. Claude Code estimated $2.63 for the two review calls alone |
+
+See the [breakdown by stage and agent](docs/BUILD.md#build-cost) for coverage and exclusions.
 
 ## License
 
