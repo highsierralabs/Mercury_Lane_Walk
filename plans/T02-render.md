@@ -48,6 +48,8 @@ Rebuild from source and a validated packet. Revert a failed visual experiment wi
 - [x] 15:25 UTC · M2. Full packet rendered at street, gate, tape shop, wok and club. Inspected portrait and landscape. Exposed two issues for polish, sign glare and transparent reversed lettering.
 - [x] 15:29 UTC · npm run task -- T02 passed type checking. The isolated rendering fixture used the actual converted packet. Measured a median 8 ms animation-frame interval in one 25-interval moving-camera sample on this desktop GPU. No automated visual quality inference.
 
+- [x] 2026-12-16 · During recovery verification I saw the camera inside a turning pedestrian. Sampled replay at five entrance offsets failed with minimum distance 0.125 m. Anticipate the bend by looking ahead along the track, ease by radial distance, and keep the whole rig at least 0.55 m away for ordinary camera crossings. Same replay passed on the first repair. Inspected the rendered entrance before and after restore. Moving people remain scenery.
+
 ## 9. Surprises and discoveries
 
 2026-12-16 · The original scene's one-sided entrance wordmark reads in reverse from the market. This is visible through the glass in the source layout. The first type check required an explicit batch array type. Source lamps belonging to a vehicle do not stay put, so bind headlight pools and shadowing to coachwork positions.

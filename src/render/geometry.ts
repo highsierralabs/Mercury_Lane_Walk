@@ -38,14 +38,30 @@ export function motion(data:SceneData){
         const r=Math.hypot(dx,dy);
         if(r>=1.9)actor.side=0;
         else{
-          if(!actor.side)actor.side=Math.abs(dx)>.43?Math.sign(dx):(x>0?-1:1);
-          const t=Math.max(0,Math.min(1,(1.9-Math.abs(dy))/1.42));
+          if(!actor.side){
+            // On the curved ends of the oval, looking at the present X
+            // would pull a crossing pedestrian back across our sight line.
+            const track=h/12-1,{duration,frames}=data.tracks[track];
+            const ahead=Math.floor(((time+.95)%duration)*frames/duration);
+            const next=data.matrices[track][ahead*12+3];
+            const side=Math.abs(next-x)>.28 ? next-eye.x : dx;
+            actor.side=Math.abs(side)>.14?Math.sign(side):(x>0?-1:1);
+          }
+          const t=Math.max(0,Math.min(1,(1.9-r)/1.23));
           const ease=t*t*(3-2*t);
           const push=actor.side*ease*Math.min(1.2,Math.max(0,.76-dx*actor.side));
-          for(const j of actor.joints)rows[j+3]+=push;
+          // If the player reverses across the passing line, keep the
+          // camera out of the head. Apply the same correction to each joint.
+          const offset=dx+push;
+          const d=Math.hypot(offset,dy);
+          const extra=d<.55 ? .55/Math.max(d,.00001)-1 : 0;
+          for(const j of actor.joints){
+            rows[j+3]+=push+(d<.00001?.55*actor.side:offset*extra);
+            rows[j+7]+=dy*extra;
+          }
         }
       }
-      feet[i].set(rows[h+3],y);
+      feet[i].set(rows[h+3],rows[h+7]);
     });
     cars.forEach((h,i)=>vehicles[i]?.set(rows[h+3],rows[h+7]));
     texture.needsUpdate=true;
