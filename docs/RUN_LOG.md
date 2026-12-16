@@ -1,0 +1,88 @@
+# Mercury Lane Walk run log
+
+Orchestrator’s record of the go-codex-go build. Read the [design](../architecture.md) and [plans](../plans/README.md) after this log. UTC throughout on 16 December 2026 unless dated otherwise.
+
+## Kickoff
+
+| Item | Record |
+|---|---|
+| Started | 2026-12-16 14:51:08 UTC |
+| Mode | Operator selected full. Converting an animated film set for interactive desktop and touch use needs separate graphics, controls and audio work. |
+| Main session model | gpt-6.3-astra from current-session build accounting. Effort not reported. |
+| Subagent models | None dispatched at kickoff. Use inherited session settings. |
+| Review count | Claude Code probe succeeded, exit 0, verified true, sole reported model claude-opus-5-5, reply “ok”. Discovery, confirmation if changed and one blocker-only reserve. Probe consumed no round. |
+| Ceiling | No standing ceiling or named money limit. No purchases. |
+| Usage at start | 11% used in Codex’s 10,080-minute window, resetting 2026-12-21 23:36:18 UTC. Account tool and current-session record agree. |
+| Meter | Account-wide including other activity. No dollar meter. Claude usage separate. |
+| Delivery | [Private GitHub repository](https://github.com/highsierralabs/Mercury_Lane_Walk) created and verified PRIVATE under the signed-in owner. Push gated milestones and tags after approval. |
+
+**The brief, word for word**
+
+> $go-codex-go Take the Cyberpunk_alleyway_market and build an app a user can walk through the market.
+
+**Opening questions**
+
+1. I’ll call the new app Mercury_Lane_Walk unless you say otherwise. Where should people be able to walk through the original 3D market?
+   - Offline desktop browser app with mouse-look, WASD, and a double-click launcher (Recommended)
+   - Desktop browser plus Android phone and tablet touch controls, with mobile performance tested by emulation here
+   - Standalone Windows app with keyboard and mouse
+   - **Answer** “Desktop browser plus Android phone and tablet touch controls, with mobile performance tested by emulation here”
+2. What should the first release of Mercury_Lane_Walk include? All options let you explore freely from the street to Umbra, with collision, pause, and reset.
+   - Atmospheric walk with animated stalls, crowds, traffic, holograms, rain, and sound that changes as you move (Recommended)
+   - The atmospheric walk plus optional interactions to inspect merchandise at a few stalls
+   - A lighter sightseeing walk with static figures, animated rain and signs, and ambient sound
+   - **Answer** “The atmospheric walk plus optional interactions to inspect merchandise at a few stalls”
+3. Which build size should I use? Both include a design approval, an independent Codex playtest, and Claude Code Opus 5.5 review of selected project files through Anthropic, with one review, one confirmation if changed, and a blocker-only reserve.
+   - Full — separate plans and parallel Codex workers for scene conversion, controls, sound, and polish, with no standing time ceiling (Recommended)
+   - Small — two plans, one implementer, a two-hour target, and a hard ceiling of 240 active minutes
+   - **Answer** “Full — separate plans and parallel Codex workers for scene conversion, controls, sound, and polish, with no standing time ceiling (Recommended)”
+4. How should I deliver Mercury_Lane_Walk? Both choices include a runnable local copy, milestone commits and annotated design and release tags, with the original market repository left untouched.
+   - Local only, with no remote or push (Recommended)
+   - Create a private GitHub repository and push milestones and release tags
+   - **Answer** “Create a private GitHub repository and push milestones and release tags”
+
+## Design approval
+
+| Design | Tag | Approved | The operator's words |
+|---|---|---|---|
+
+## Clock
+
+- 14:51:08 · Start · 0 active min · 11% used.
+- 14:59:47 · First clock after answers · 3.4 active min · 11%.
+- 15:00:38 · Private visibility, identity, tracking and hooks verified · 4.3 active min · 11%.
+
+**Waits on the operator**
+
+Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
+
+## Design changes
+
+| Id | Raised | Agreed item | What | State | Design tag after |
+|---|---|---|---|---|---|
+
+## Reviews
+
+| Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
+|---|---|---|---|---|---|---|---|
+
+## Decisions made for the operator
+
+| Date | Decision | Where it is recorded |
+|---|---|---|
+| 2026-12-16 | Keep the completed Mercury Lane film project at 8eb2d74 read-only. Adapt its supplied set and sound in a separate app. | Kickoff and design |
+
+## Incidents
+
+| Id | When | What happened | What it cost | How it stands |
+|---|---|---|---|---|
+| I-01 | 14:58:59 | The opening turn closed while the form was pending. The operator reported “no active turn to steer”. | One failed submission process and roughly five minutes idle | Reissued the same form in an active turn. All four answers arrived. Keep the design turn open. |
+
+## Resumptions
+
+| When | By | From what state |
+|---|---|---|
+
+## Closeout
+
+Pending approval, production, verification and release.
