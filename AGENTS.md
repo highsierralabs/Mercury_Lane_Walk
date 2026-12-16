@@ -17,6 +17,13 @@ Use PowerShell from the app root. Inspect `git status -sb` before work. This is 
 - [N] Keep shader diagnostics on. Avoid undefined smoothstep bounds and fractional powers of negative inputs. [O] The unlit probe loses depth. Inspect real page captures, including portrait and extreme look directions. Do not infer visible results from state variables.
 - [O] Invoke `blender.exe` below `$env:ProgramFiles\Blender Foundation\Blender 5.2` using background mode, factory startup and disabled auto-execution. Blender 5.2.2 evaluated materials differ from original IDs. Use their original pointers or names. Inspect shader nodes by type. FFmpeg 9.0.2 is on PATH. Preserve all original attributions.
 
+## Lessons from the first wave
+
+- [O] The controller turns right for positive yaw. Its reset clears input. It owns arrow keys and WASD, the app owns E, Esc, P, R and M. Desktop headless file navigation denied pointer lock in the isolated check. Keep drag-to-look. On touch allow a contact on the pad and another on the canvas. Wait for compositor delivery before sampling gestures.
+- [O] The decoded production packet has 55 collision discs. A passing route uses the west side at x = −1 from y = 7 to 32, then the east side at x = 1.4 until y = 55, then the centre to the club. The movement plan records counter approaches.
+- [O] The street renderer expects a canvas with CSS dimensions. Call resize on initial paint and viewport changes. The motion packet uses shared parent cycles and bounded vehicle wraps. Use elapsed seconds. Separate the paused clock from audio resume and call sound.start in the user gesture.
+- [O] The source scene and sounds regenerate byte-for-byte here with the pinned tools. Background conversion looks up original material IDs. Do not export moving lamps as fixed headlights or mix a single film soundtrack.
+
 ## Run governance
 
 Full go-codex-go. The orchestrator alone writes [the log](docs/RUN_LOG.md), reviews evidence, and makes decisions within the agreement. For a necessary change to §7 record the evidence, set the affected plan blocked and immediately tell the orchestrator. Only the operator can change those terms. No standing ceiling. Record unit clocks, give long work deadlines, and follow the case and review budgets in §6. One newcomer test, exclusive polish, independent discovery and confirmation after changes, reserve only for a remaining blocker. No private review material in this tree.

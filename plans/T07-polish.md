@@ -44,6 +44,8 @@ Keep the initial captures and exact settings. Undo only the current trial if it 
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
 - [ ] M1 and M2 after approval and dependencies.
+- [ ] 15:23 · In the initial renderer's lane and gate studies the street reads well but glare on the sign can obscure thin letters. Inspect the mobile gate at final scale with the menu in place. Look for wet paving shimmer and dark faces along the queue.
+- [ ] 15:25 · Compare reverse sign, passing people, car shadow placement, club approach and the motion of steam on the integrated view. The transparent one-sided gate reads backwards from inside. Assess it in context.
 
 ## 9. Surprises and discoveries
 

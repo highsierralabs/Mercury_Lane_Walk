@@ -9,7 +9,7 @@ Orchestrator’s record of the go-codex-go build. Read the [design](../architect
 | Started | 2026-12-16 14:51:08 UTC |
 | Mode | Operator selected full. Converting an animated film set for interactive desktop and touch use needs separate graphics, controls and audio work. |
 | Main session model | gpt-6.3-astra from current-session build accounting. Effort not reported. |
-| Subagent models | None dispatched at kickoff. Use inherited session settings. |
+| Subagent models | Four workers on conversion, movement, sound and inspection with inherited session settings. Check reported models in final accounting. |
 | Review count | Claude Code probe succeeded, exit 0, verified true, sole reported model claude-opus-5-5, reply “ok”. Discovery, confirmation if changed and one blocker-only reserve. Probe consumed no round. |
 | Ceiling | No standing ceiling or named money limit. No purchases. |
 | Usage at start | 11% used in Codex’s 10,080-minute window, resetting 2026-12-21 23:36:18 UTC. Account tool and current-session record agree. |
@@ -45,7 +45,6 @@ Orchestrator’s record of the go-codex-go build. Read the [design](../architect
 
 | Design | Tag | Approved | The operator's words |
 |---|---|---|---|
-
 | 1 | `mercury-lane-walk-design-1` | 2026-12-16 15:11:21 UTC, first clock after reply | “Approved and build with one rider, it should be playable on my github.io.” |
 
 The github.io rider is included in approved design 1 (A5, A9 and R7). Only the playable release and its credits are public. The source repository stays private.
@@ -69,6 +68,20 @@ The github.io rider is included in approved design 1 (A5, A9 and R7). Only the p
 
 - 15:16:35 · Foundation gate green on fixture. Bounded foundation test work took about one minute · 17.6 active min · 11%.
 
+- 15:17:55 · T00 accepted. T01, T03 and T04 assigned to separate workers. T02 held by the orchestrator · 18.9 active min · 11%.
+- 15:19:11 · All nine history scans passed. Verified public on GitHub after visibility change · 20.2 active min · 11%.
+- 15:23:28 · T02 unanimated lighting trial inspected on desktop and phone size · 24.5 active min · 12%.
+- 15:25:21 · Production packet renders with traffic and walking gestures · 26.3 active min · 12%.
+- 15:26:47 · T04 accepted independently from final mixer output. T05 assigned in the free slot · 27.8 active min · 12%.
+
+- 15:29:00 · T02 accepted after desktop, portrait and timed cooking studies · 30.0 active min · 12%.
+
+- 15:30:00 · T01 accepted. GitHub Pages workflow source enabled on the public repository. No deployment yet · 31.0 active min · 12%.
+
+- 15:35:19 · T03 accepted, including a separate run against 55 obstacles and the route in both directions · 36.3 active min · 13%.
+
+- 15:39:20 · T05 accepted against final illuminated models and the warmed empty viewer. Wave gate due by 15:49 UTC · 40.3 active min · 13%.
+
 **Waits on the operator**
 
 Opening form submitted by 14:52:26. Read-only checks continued. The last recorded response at 14:53:45.659 and the first resumed clock at 14:58:59 bound about 313 seconds of idle time deducted. Replacement form returned all answers by 14:59:47. No other deduction for the opening.
@@ -79,7 +92,6 @@ Design form at 15:08:24, approval received by 15:11:21. Recorded waits of 120 an
 
 | Id | Raised | Agreed item | What | State | Design tag after |
 |---|---|---|---|---|---|
-
 | DC-01 | 15:12:46 | A9, R7 | GitHub Pages publishing source | Approved | `mercury-lane-walk-design-2` |
 
 ### DC-01 · GitHub Pages
@@ -92,6 +104,12 @@ Recommended option is a separate public Mercury-Lane repository containing only 
 
 Use one public source repository and its own linked Pages site. This supersedes the kickoff private choice and design 1's visibility restriction. No license for new work was chosen. The original market stays untouched.
 
+## Implementation waves
+
+- T00 ran alone. The orchestrator ran the foundation gate and the expected missing-package failure.
+- T01, T03 and T04 went to fresh conversion, movement and sound workers. The orchestrator built T02. After sound completed, a fourth worker took T05. All used the shared contracts with separate paths. The orchestrator rechecked each module, inspected graphics and read signal and movement evidence. No changes to the supplied project.
+- Raw packets and code for tests outside this project stay in the private review directory. The separate newcomer folder has its own offline installation of the browser driver and PNG reader.
+
 ## Reviews
 
 | Round | When | What was reviewed | Reviewer | Model as reported | Findings | Confirmed | Fixed in |
@@ -102,6 +120,7 @@ Use one public source repository and its own linked Pages site. This supersedes 
 | Date | Decision | Where it is recorded |
 |---|---|---|
 | 2026-12-16 | Keep the completed Mercury Lane film project at 8eb2d74 read-only. Adapt its supplied set and sound in a separate app. | Kickoff and design |
+| 2026-12-16 | Use the neon moth gateway as the opening title. Match the three shop items with new models that can be examined from all sides. Keep pedestrian avoidance soft and block stationary figures. | T01–T06 |
 
 ## Incidents
 

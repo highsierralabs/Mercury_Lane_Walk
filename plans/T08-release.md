@@ -3,7 +3,7 @@ id: T08-release
 title: Portable app and showcase
 status: draft
 depends_on: [T07]
-owns: [delivery/**, README.md, THIRD_PARTY.md, docs/BUILD.md, docs/screenshots/**]
+owns: [.github/workflows/pages.yml, delivery/**, README.md, THIRD_PARTY.md, docs/BUILD.md, docs/screenshots/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
 updated: 2026-12-16
 ---
@@ -34,7 +34,7 @@ Use the signed-off output of the build and the release check in scripts. Credits
 
 ## 6. Validation and acceptance
 
-Run `npm run task -- T08` and require exit 0. Run the gate and npm run verify:release on the candidate. Verify the public source origin and repository homepage link and original source status. Publish only the finished app and notices on the operator’s github.io, then check the delivered bytes, entry, walking and touch controls. The orchestrator handles closeout, final checks, annotated tag and push. Record observations and gaps under §12. Follow §6 of the design for the limits of human and device checks.
+Run `npm run task -- T08` and require exit 0. Run the gate and npm run verify:release on the candidate. Verify the public source origin and repository homepage link and original source status. Use the Pages workflow to publish only the finished app and notices on the operator’s github.io, then check the delivered bytes, entry, walking and touch controls. The orchestrator handles closeout, final checks, annotated tag and push. Record observations and gaps under §12. Follow §6 of the design for the limits of human and device checks.
 
 ## 7. Idempotence and recovery
 
@@ -53,6 +53,8 @@ None yet.
 ## 10. Decision log
 
 2026-12-16 · Package only reviewed bytes so the showcase and verification describe the same walk.
+
+2026-12-16 · The owner accepted workflow-based Pages deployment. The neighboring project uses checkout, upload-pages-artifact and deploy-pages. The GitHub API confirmed the current major refs on this date. Use the verified commit pins, limit deployment permissions to its job, require the public main branch and upload only the standalone app, which already embeds notices.
 
 ## 11. Contract change requests
 

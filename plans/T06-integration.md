@@ -1,7 +1,7 @@
 ---
 id: T06-integration
 title: Arrival and live walkthrough
-status: draft
+status: ready
 depends_on: [T01, T02, T03, T04, T05]
 owns: [src/app/**, tests/app/**]
 reads: [architecture.md, AGENTS.md, src/contracts/**]
@@ -28,11 +28,17 @@ Orchestrate feature factories through src/contracts. Own the browser entry, styl
 
 ## 5. Plan of work
 
+**Framing study.** Before integration use T02’s completed gate images to choose title framing, control hierarchy and touch spacing. Static, ignored mock-up only. Keep application code and test runs for the integrated wave.
+
 **M1.** Compose the prepared assets, renderer and controls. Synchronize modal states with the pointer, focus, sound and scene clock. Handle missing graphics and release all resources.
 
 **M2.** Produce a clean standalone candidate, run bounded checks on its actual bytes, document faults on disposable copies and hand off a separate build to a fresh tester.
 
 ## 6. Validation and acceptance
+
+Keep a single through-walk scenario, run again on packaged bytes, with device variants. Advance browser frame timestamps at fixed input intervals for repeatable travel. Pass no hidden player state to the app. Sample screenshots and mixer output, use real input events, and record native-speed emulation separately. Include one unavailable-graphics case. Keep the cap at three cases per requirement before device multiplication, including the isolated audio, selection and controller checks.
+
+The fault pass will start from an exported copy outside the project. Look for failures in the visible moving street, camera travel, gesture response, sound at the output, item image and turning, pause/reset, startup guidance and portable loading. Use stage-specific checks to attribute failures. Preserve an unchanged green baseline. The full gate must finish within ten minutes.
 
 Run `npm run task -- T06` and require exit 0. Traverse both ways and open each inspection on the production file. Test pause, blur, reset, sound and graphics failure on desktop and emulated mobile layouts. Inspect visual and audible evidence per §6. Record observations and gaps under §12. Follow §6 of the design for the limits of human and device checks.
 
@@ -43,6 +49,7 @@ Build into ignored output and retest the same bytes. Do not patch the emitted fi
 ## 8. Progress
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation.
+- [x] 2026-12-16 · Reconciled with the current design, dependencies, inputs and shared contracts.
 - [ ] M1 and M2 after approval and dependencies.
 
 ## 9. Surprises and discoveries
@@ -52,6 +59,8 @@ None yet.
 ## 10. Decision log
 
 2026-12-16 · Keep one owner for state changes to avoid conflicting focus and sound.
+
+2026-12-16 · The illuminated gate is the title. Use T02 option1 on desktop and option4 on tall screens. The street occupies the whole canvas. A slim illustrated control legend, an unmistakable entry button and a sound toggle leave the gate readable. On touch devices substitute gestures. Walking keeps the centre clear and reveals prompts in range. Support drag even when the headless browser denies locking.
 
 ## 11. Contract change requests
 
