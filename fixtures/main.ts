@@ -1,0 +1,13 @@
+import {PerspectiveCamera,Scene,BoxGeometry,Mesh,MeshNormalMaterial,WebGLRenderer} from 'three';
+import {entrance} from '../src/contracts';
+const scene=new Scene(),camera=new PerspectiveCamera(58,innerWidth/innerHeight,.05,50);
+const renderer=new WebGLRenderer();
+renderer.setSize(innerWidth,innerHeight);
+const pose=entrance();
+camera.up.set(0,0,1);
+camera.position.set(pose.x,pose.y,pose.z);
+camera.lookAt(0,3,1.5);
+const m=new Mesh(new BoxGeometry(),new MeshNormalMaterial());
+m.position.set(0,2,1.5);m.rotation.z=.45;scene.add(m);
+document.getElementById('app')!.appendChild(renderer.domElement);
+renderer.render(scene,camera);

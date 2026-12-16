@@ -1,7 +1,7 @@
 ---
 id: T00-foundation
 title: Build tools and shared interfaces
-status: ready
+status: done
 depends_on: []
 owns: [package.json, package-lock.json, tsconfig.json, scripts/**, src/contracts/**, fixtures/**, tests/foundation/**]
 reads: [architecture.md, AGENTS.md]
@@ -44,7 +44,7 @@ Regenerate disposable fixture output from pinned sources. Preserve the ownership
 
 - [x] 2026-12-16 · Scope and ownership drafted before implementation. Stack and plan checker pinned at 020662b.
 - [x] 2026-12-16 · Reconciled task ownership and the approved GitHub Pages rider. A relative, inline build supports both delivery paths.
-- [ ] M1 and M2 after approval and dependencies.
+- [x] 2026-12-16 · M1 and M2. Type checking, packet decoding, negative control, task and offline fixture all exercised. Gate took 2.8 s.
 
 ## 9. Surprises and discoveries
 
@@ -60,4 +60,4 @@ None.
 
 ## 12. Outcomes and retrospective
 
-Pending approval and execution.
+The fixture showed a perspective cube on black. Scratch test with truncation removed failed as intended. Release check rejected the absent package. Files and exports are frozen per src/contracts/README.md. Production acceptance remains with T06 and T08. Reserve up to 20 minutes for the first production test and fault pass, subject to the half-time budget. Target scene display, movement, gesture cancellation, sound, inspection, pause and package paths.

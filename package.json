@@ -12,5 +12,12 @@
     "playwright": "1.64.1",
     "pngjs": "7.0.0",
     "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check.mjs tests",
+    "task": "node scripts/check.mjs task",
+    "check": "node scripts/check.mjs gate",
+    "verify:release": "node scripts/check.mjs release"
   }
 }
